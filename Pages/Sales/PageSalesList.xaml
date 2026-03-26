@@ -91,25 +91,11 @@
         </Style>
 
         <Style TargetType="ComboBox">
-            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="Padding" Value="10,4"/>
             <Setter Property="BorderBrush" Value="#CCCCCC"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="ComboBox">
-                        <Grid>
-                            <Border x:Name="Border" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="White" CornerRadius="4">
-                                <Grid>
-                                    <ContentPresenter x:Name="ContentSite" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="12,0,35,0"/>
-                                    <Path x:Name="Arrow" Fill="#888888" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0"
-                                          Data="M 0 0 L 4 4 L 8 0 Z" Width="8" Height="8"/>
-                                </Grid>
-                            </Border>
-                        </Grid>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
+            <Setter Property="Background" Value="White"/>
         </Style>
     </Page.Resources>
 
@@ -146,6 +132,7 @@
                     <ComboBoxItem Content="Сортировка: По дате" IsSelected="True"/>
                     <ComboBoxItem Content="Сортировка: По номеру"/>
                     <ComboBoxItem Content="Сортировка: По сумме"/>
+                    <ComboBoxItem Content="Сортировка: По позициям"/>
                 </ComboBox>
 
                 <Button Grid.Column="4" Content="+ Создать" Style="{StaticResource PrimaryButtonStyle}" Click="Button_Click"/>
@@ -153,9 +140,7 @@
         </Border>
 
         <Border Grid.Row="2" BorderBrush="#E0E0E0" BorderThickness="1,0,1,1" CornerRadius="0 0 8 8" Background="#FFFFFF">
-            <!--ItemsSource="{Binding T_СompletedPurchasesList}"-->
-            <DataGrid 
-                      x:Name="LV"
+            <DataGrid x:Name="LV"
                       AutoGenerateColumns="False"
                       HeadersVisibility="Column"
                       GridLinesVisibility="Horizontal"
@@ -195,19 +180,20 @@
                     <DataGridTextColumn Header="Номер" Binding="{Binding PK_Purchase_ID}" Width="80"/>
                     <DataGridTextColumn Header="Расш. гарантия" Binding="{Binding Extended_Warranty}" Width="120"/>
                     <DataGridTextColumn Header="Дата покупки" Binding="{Binding Date_Of_Purchase, StringFormat=dd.MM.yyyy}" Width="150"/>
-                    <DataGridTextColumn Header="Статус" Binding="{Binding FK_Rurche_Status}" Width="80"/>
+                    <DataGridTextColumn Header="Статус" Binding="{Binding StatusName}" Width="120"/>
+                    <DataGridTextColumn Header="Позиций" Binding="{Binding PositionsCount}" Width="80"/>
                     <DataGridTextColumn Header="Сумма покупки" Binding="{Binding TotalAmount, StringFormat={}{0:N0} руб.}" Width="140"/>
 
                     <DataGridTemplateColumn Header="Действия" Width="*">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                    <Button Content="Изменить" Style="{StaticResource ActionLinkStyle}"/>
+                                    <!--<Button Content="Изменить" Style="{StaticResource ActionLinkStyle}"/>
                                     <Button Content="Удалить" Style="{StaticResource ActionLinkStyle}">
                                         <Button.Foreground>
                                             <SolidColorBrush Color="#D83B01"/>
                                         </Button.Foreground>
-                                    </Button>
+                                    </Button>-->
                                     <Button Content="Печать" Style="{StaticResource ActionLinkStyle}">
                                         <Button.Foreground>
                                             <SolidColorBrush Color="#555555"/>

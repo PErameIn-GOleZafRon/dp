@@ -14,7 +14,8 @@ namespace intfc.Pages.Sales
         public int PK_Purchase_ID { get; set; }
         public bool Extended_Warranty { get; set; }
         public DateTime Date_Of_Purchase { get; set; }
-        public int FK_Rurche_Status { get; set; }
+        public string StatusName { get; set; }
+        public int PositionsCount { get; set; }
         public decimal TotalAmount { get; set; }
     }
 
@@ -41,38 +42,39 @@ namespace intfc.Pages.Sales
             {
                 var dbContext = Classes.ClassContext.GetContext();
 
-                // 1. Выгружаем сырые данные из базы без вычислений
                 var rawData = (from completedPurchase in dbContext.T_СompletedPurchasesList
                                join purchaseProduct in dbContext.T_Purche_Products
                                    on completedPurchase.PK_Purchase_ID equals purchaseProduct.FK_Purche
                                join product in dbContext.T_ProductList
-                                   on purchaseProduct.FK_SN equals product.PK_Product_ID
+                                   on purchaseProduct.FK_Purche_Product equals product.PK_Product_ID
+                               join status in dbContext.T_PurcheStatus
+                                   on completedPurchase.FK_Rurche_Status equals status.PK_Status_ID
                                select new
                                {
                                    completedPurchase.PK_Purchase_ID,
                                    completedPurchase.Extended_Warranty,
                                    completedPurchase.Date_Of_Purchase,
-                                   completedPurchase.FK_Rurche_Status,
+                                   status.Status_Name,
                                    Price = product.Price,
                                    Quantity = purchaseProduct.Quantity
                                }).ToList();
 
-                // 2. Группируем и считаем сумму уже в памяти
                 _allPurchases = rawData
                     .GroupBy(x => new
                     {
                         x.PK_Purchase_ID,
                         x.Extended_Warranty,
                         x.Date_Of_Purchase,
-                        x.FK_Rurche_Status
+                        x.Status_Name
                     })
                     .Select(g => new T_СompletedPurchasesListWithTotal
                     {
                         PK_Purchase_ID = g.Key.PK_Purchase_ID,
                         Extended_Warranty = g.Key.Extended_Warranty,
                         Date_Of_Purchase = g.Key.Date_Of_Purchase,
-                        FK_Rurche_Status = g.Key.FK_Rurche_Status,
-                        TotalAmount = g.Sum(x => (x.Price ?? 0m) * (decimal)(x.Quantity ?? 0))
+                        StatusName = g.Key.Status_Name,
+                        TotalAmount = g.Sum(x => (x.Price ?? 0m) * (decimal)(x.Quantity ?? 0)),
+                        PositionsCount = g.Count()
                     })
                     .ToList();
 
@@ -81,7 +83,6 @@ namespace intfc.Pages.Sales
 
                 LV.ItemsSource = _view;
 
-                // Устанавливаем сортировку по умолчанию (по дате)
                 if (sortComboBox != null)
                     SortComboBox_SelectionChanged(sortComboBox, null);
             }
@@ -104,7 +105,8 @@ namespace intfc.Pages.Sales
             return purchase.PK_Purchase_ID.ToString().IndexOf(searchText, StringComparison.OrdinalIgnoreCase) >= 0 ||
                    purchase.Extended_Warranty.ToString().IndexOf(searchText, StringComparison.OrdinalIgnoreCase) >= 0 ||
                    purchase.Date_Of_Purchase.ToString("dd.MM.yyyy").IndexOf(searchText, StringComparison.OrdinalIgnoreCase) >= 0 ||
-                   purchase.FK_Rurche_Status.ToString().IndexOf(searchText, StringComparison.OrdinalIgnoreCase) >= 0 ||
+                   (purchase.StatusName != null && purchase.StatusName.IndexOf(searchText, StringComparison.OrdinalIgnoreCase) >= 0) ||
+                   purchase.PositionsCount.ToString().IndexOf(searchText, StringComparison.OrdinalIgnoreCase) >= 0 ||
                    purchase.TotalAmount.ToString("N0").IndexOf(searchText, StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
@@ -170,6 +172,9 @@ namespace intfc.Pages.Sales
                     break;
                 case 2:
                     _view.SortDescriptions.Add(new SortDescription("TotalAmount", ListSortDirection.Descending));
+                    break;
+                case 3:
+                    _view.SortDescriptions.Add(new SortDescription("PositionsCount", ListSortDirection.Descending));
                     break;
             }
         }

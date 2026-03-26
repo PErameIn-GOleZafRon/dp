@@ -3,11 +3,11 @@
   "WorkspaceRootPath": "F:\\\u0411\u041F\u0422\\\u0414\u0438\u043F\u043B\u043E\u043C\\\u041C\u043E\u0434\u0443\u043B\u044C\\intfc\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{151E9FD9-79E8-4D5C-B682-DD9139754A92}|intfc.csproj|F:\\\u0411\u041F\u0422\\\u0414\u0438\u043F\u043B\u043E\u043C\\\u041C\u043E\u0434\u0443\u043B\u044C\\intfc\\pages\\sales\\pagesaleslist.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "AbsoluteMoniker": "D:0:0:{151E9FD9-79E8-4D5C-B682-DD9139754A92}|intfc.csproj|f:\\\u0431\u043F\u0442\\\u0434\u0438\u043F\u043B\u043E\u043C\\\u043C\u043E\u0434\u0443\u043B\u044C\\intfc\\pages\\sales\\pagesaleslist.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{151E9FD9-79E8-4D5C-B682-DD9139754A92}|intfc.csproj|solutionrelative:pages\\sales\\pagesaleslist.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{151E9FD9-79E8-4D5C-B682-DD9139754A92}|intfc.csproj|f:\\\u0431\u043F\u0442\\\u0434\u0438\u043F\u043B\u043E\u043C\\\u043C\u043E\u0434\u0443\u043B\u044C\\intfc\\pages\\sales\\pagesaleslist.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{151E9FD9-79E8-4D5C-B682-DD9139754A92}|intfc.csproj|F:\\\u0411\u041F\u0422\\\u0414\u0438\u043F\u043B\u043E\u043C\\\u041C\u043E\u0434\u0443\u043B\u044C\\intfc\\pages\\sales\\pagesaleslist.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{151E9FD9-79E8-4D5C-B682-DD9139754A92}|intfc.csproj|solutionrelative:pages\\sales\\pagesaleslist.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
@@ -56,7 +56,7 @@
               "RelativeDocumentMoniker": "Pages\\Sales\\PageSalesList.xaml.cs",
               "ToolTip": "F:\\\u0411\u041F\u0422\\\u0414\u0438\u043F\u043B\u043E\u043C\\\u041C\u043E\u0434\u0443\u043B\u044C\\intfc\\Pages\\Sales\\PageSalesList.xaml.cs",
               "RelativeToolTip": "Pages\\Sales\\PageSalesList.xaml.cs",
-              "ViewState": "AgIAAIsAAAAAAAAAAAAQwLUAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAJwAAAAAAAAAAAAAwLoAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-03-19T12:49:44.863Z",
               "EditorCaption": ""
@@ -105,8 +105,7 @@
               "ToolTip": "F:\\\u0411\u041F\u0422\\\u0414\u0438\u043F\u043B\u043E\u043C\\\u041C\u043E\u0434\u0443\u043B\u044C\\intfc\\Pages\\Sales\\PageSales.xaml",
               "RelativeToolTip": "Pages\\Sales\\PageSales.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-03-18T09:41:37.333Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-18T09:41:37.333Z"
             }
           ]
         },
