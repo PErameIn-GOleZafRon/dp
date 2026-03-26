@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="38391dba15d1440db44540628907f76d" Name="Diagram1" ZoomLevel="86">
+        <EntityTypeShape EntityType="intModel.Payment_Invoice_Status" Width="1.5" PointX="3" PointY="34" IsExpanded="true" />
+        <EntityTypeShape EntityType="intModel.sysdiagrams" Width="1.5" PointX="10.75" PointY="12.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="intModel.T_AccesRights" Width="1.5" PointX="7.75" PointY="3.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="intModel.T_Bank" Width="1.5" PointX="1.5" PointY="20.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="intModel.T_Categories" Width="1.5" PointX="0.75" PointY="16.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="intModel.T_Consumption_Products" Width="1.5" PointX="5.25" PointY="16" IsExpanded="true" />
+        <EntityTypeShape EntityType="intModel.T_Customer_Order_Products" Width="1.5" PointX="5.25" PointY="13" IsExpanded="true" />
+        <EntityTypeShape EntityType="intModel.T_Customer_Orders" Width="1.5" PointX="0.75" PointY="7.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="intModel.T_Customers" Width="1.5" PointX="1.5" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="intModel.T_Internal_Сonsumption" Width="1.5" PointX="3" PointY="12.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="intModel.T_LoginData" Width="1.5" PointX="10" PointY="2.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="intModel.T_Order_Products" Width="1.5" PointX="8.25" PointY="15.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="intModel.T_Orders_To_Suppliers" Width="1.5" PointX="6" PointY="25.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="intModel.T_Payment_Invoices" Width="1.5" PointX="5.25" PointY="2.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="intModel.T_Product_Serial_Numbers" Width="1.5" PointX="5.25" PointY="19" IsExpanded="true" />
+        <EntityTypeShape EntityType="intModel.T_ProductList" Width="1.5" PointX="3" PointY="14.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="intModel.T_Purche_Products" Width="3.25" PointX="7.375" PointY="11.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="intModel.T_PurcheStatus" Width="1.5" PointX="3.75" PointY="22.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="intModel.T_Receipt_Products" Width="1.5" PointX="8.25" PointY="19.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="intModel.T_Receipts_Of_Goods_And_Services" Width="1.5" PointX="6" PointY="29.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="intModel.T_RepairProducts" Width="1.5" PointX="13.5" PointY="15.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="intModel.T_Repairs" Width="1.5" PointX="11.25" PointY="15.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="intModel.T_RepairStatus" Width="1.5" PointX="9" PointY="9.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="intModel.T_Sale_Of_Goods_And_Services" Width="1.5" PointX="3" PointY="7.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="intModel.T_Sale_Of_Goods_And_Services_Products" Width="1.5" PointX="5.25" PointY="10" IsExpanded="true" />
+        <EntityTypeShape EntityType="intModel.T_Serial_Numbers" Width="1.5" PointX="6" PointY="6.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="intModel.T_Sessions" Width="1.5" PointX="12.25" PointY="2.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="intModel.T_SessionStatus" Width="1.5" PointX="10" PointY="6.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="intModel.T_SN_Status" Width="1.5" PointX="3" PointY="31.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="intModel.T_StaffList" Width="1.5" PointX="1.5" PointY="23.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="intModel.T_StaffPosition" Width="1.5" PointX="1.5" PointY="28.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="intModel.T_Suppliers" Width="1.5" PointX="3.75" PointY="25.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="intModel.T_СompletedPurchasesList" Width="3.125" PointX="9.625" PointY="22.625" IsExpanded="true" />
+        <AssociationConnector Association="intModel.FK_T_Payment_Invoices_Payment_Invoice_Status" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_LoginData_T_AccesRights" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_Customers_T_Bank" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_Suppliers_T_Bank" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_ProductList_T_Categories" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_Consumption_Products_T_Internal_Сonsumption" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_Consumption_Products_T_ProductList" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_Customer_Order_Products_T_Customer_Orders" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_Customer_Order_Products_T_ProductList" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_Customer_Orders_T_Customers" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_Customer_Orders_T_StaffList" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_Sale_Of_Goods_And_Services_T_Customer_Orders" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_CustomerInquiries_T_Customers" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_Payment_Invoices_T_Customers" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_Sale_Of_Goods_And_Services_T_Customers" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_Sessions_T_LoginData" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_Order_Products_T_Orders_To_Suppliers" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_Order_Products_T_ProductList" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_Orders_To_Suppliers_T_StaffList" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_Orders_To_Suppliers_T_Suppliers" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_Payment_Invoices_T_Sale_Of_Goods_And_Services" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_Product_Serial_Numbers_T_ProductList" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_Product_Serial_Numbers_T_Serial_Numbers" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_Product_Serial_Numbers_T_SN_Status" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_CustomerInquiries_T_ProductList" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_Purche_Products_T_ProductList" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_Receipt_Products_T_ProductList" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_RepairProducts_T_ProductList" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_Sale_Of_Goods_And_Services_Products_T_ProductList" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_Purche_Products_T_Serial_Numbers" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_Purche_Products_T_СompletedPurchasesList" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_СompletedPurchasesList_T_PurcheStatus" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_Receipt_Products_T_Receipts_Of_Goods_And_Services" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_Receipts_Of_Goods_And_Services_T_StaffList" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_Receipts_Of_Goods_And_Services_T_Suppliers" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_RepairProducts_T_Repairs" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_RepairProducts_T_Serial_Numbers" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_CustomerInquiries_T_RepairStatus" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_CustomerInquiries_T_StaffList" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_CustomerInquiries_T_StaffList1" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_Sale_Of_Goods_And_Services_Products_T_Sale_Of_Goods_And_Services" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_Sale_Of_Goods_And_Services_T_StaffList" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_Sessions_T_SessionStatus" ManuallyRouted="false" />
+        <AssociationConnector Association="intModel.FK_T_StaffList_T_StaffPosition" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

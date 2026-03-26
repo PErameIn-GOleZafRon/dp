@@ -1,0 +1,126 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "F:\\\u0411\u041F\u0422\\\u0414\u0438\u043F\u043B\u043E\u043C\\\u041C\u043E\u0434\u0443\u043B\u044C\\intfc\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{151E9FD9-79E8-4D5C-B682-DD9139754A92}|intfc.csproj|F:\\\u0411\u041F\u0422\\\u0414\u0438\u043F\u043B\u043E\u043C\\\u041C\u043E\u0434\u0443\u043B\u044C\\intfc\\pages\\sales\\pagesaleslist.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{151E9FD9-79E8-4D5C-B682-DD9139754A92}|intfc.csproj|solutionrelative:pages\\sales\\pagesaleslist.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{151E9FD9-79E8-4D5C-B682-DD9139754A92}|intfc.csproj|f:\\\u0431\u043F\u0442\\\u0434\u0438\u043F\u043B\u043E\u043C\\\u043C\u043E\u0434\u0443\u043B\u044C\\intfc\\pages\\sales\\pagesaleslist.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{151E9FD9-79E8-4D5C-B682-DD9139754A92}|intfc.csproj|solutionrelative:pages\\sales\\pagesaleslist.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{151E9FD9-79E8-4D5C-B682-DD9139754A92}|intfc.csproj|F:\\\u0411\u041F\u0422\\\u0414\u0438\u043F\u043B\u043E\u043C\\\u041C\u043E\u0434\u0443\u043B\u044C\\intfc\\pages\\sales\\pagesales.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{151E9FD9-79E8-4D5C-B682-DD9139754A92}|intfc.csproj|solutionrelative:pages\\sales\\pagesales.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{151E9FD9-79E8-4D5C-B682-DD9139754A92}|intfc.csproj|F:\\\u0411\u041F\u0422\\\u0414\u0438\u043F\u043B\u043E\u043C\\\u041C\u043E\u0434\u0443\u043B\u044C\\intfc\\applicationdata\\model1.edmx||{C99AEA30-8E36-4515-B76F-496F5A48A6AA}|",
+      "RelativeMoniker": "D:0:0:{151E9FD9-79E8-4D5C-B682-DD9139754A92}|intfc.csproj|solutionrelative:applicationdata\\model1.edmx||{C99AEA30-8E36-4515-B76F-496F5A48A6AA}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{151E9FD9-79E8-4D5C-B682-DD9139754A92}|intfc.csproj|F:\\\u0411\u041F\u0422\\\u0414\u0438\u043F\u043B\u043E\u043C\\\u041C\u043E\u0434\u0443\u043B\u044C\\intfc\\pages\\sales\\pagesales.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{151E9FD9-79E8-4D5C-B682-DD9139754A92}|intfc.csproj|solutionrelative:pages\\sales\\pagesales.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 7,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "PageSalesList.xaml.cs",
+              "DocumentMoniker": "F:\\\u0411\u041F\u0422\\\u0414\u0438\u043F\u043B\u043E\u043C\\\u041C\u043E\u0434\u0443\u043B\u044C\\intfc\\Pages\\Sales\\PageSalesList.xaml.cs",
+              "RelativeDocumentMoniker": "Pages\\Sales\\PageSalesList.xaml.cs",
+              "ToolTip": "F:\\\u0411\u041F\u0422\\\u0414\u0438\u043F\u043B\u043E\u043C\\\u041C\u043E\u0434\u0443\u043B\u044C\\intfc\\Pages\\Sales\\PageSalesList.xaml.cs",
+              "RelativeToolTip": "Pages\\Sales\\PageSalesList.xaml.cs",
+              "ViewState": "AgIAAIsAAAAAAAAAAAAQwLUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-19T12:49:44.863Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Model1.edmx [Diagram1]",
+              "DocumentMoniker": "F:\\\u0411\u041F\u0422\\\u0414\u0438\u043F\u043B\u043E\u043C\\\u041C\u043E\u0434\u0443\u043B\u044C\\intfc\\ApplicationData\\Model1.edmx",
+              "RelativeDocumentMoniker": "ApplicationData\\Model1.edmx",
+              "ToolTip": "F:\\\u0411\u041F\u0422\\\u0414\u0438\u043F\u043B\u043E\u043C\\\u041C\u043E\u0434\u0443\u043B\u044C\\intfc\\ApplicationData\\Model1.edmx [Diagram1]",
+              "RelativeToolTip": "ApplicationData\\Model1.edmx [Diagram1]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001116|",
+              "WhenOpened": "2026-03-19T12:26:33.596Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "PageSales.xaml.cs",
+              "DocumentMoniker": "F:\\\u0411\u041F\u0422\\\u0414\u0438\u043F\u043B\u043E\u043C\\\u041C\u043E\u0434\u0443\u043B\u044C\\intfc\\Pages\\Sales\\PageSales.xaml.cs",
+              "RelativeDocumentMoniker": "Pages\\Sales\\PageSales.xaml.cs",
+              "ToolTip": "F:\\\u0411\u041F\u0422\\\u0414\u0438\u043F\u043B\u043E\u043C\\\u041C\u043E\u0434\u0443\u043B\u044C\\intfc\\Pages\\Sales\\PageSales.xaml.cs",
+              "RelativeToolTip": "Pages\\Sales\\PageSales.xaml.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAawB0AAABNAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-18T09:56:16.533Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "PageSalesList.xaml",
+              "DocumentMoniker": "F:\\\u0411\u041F\u0422\\\u0414\u0438\u043F\u043B\u043E\u043C\\\u041C\u043E\u0434\u0443\u043B\u044C\\intfc\\Pages\\Sales\\PageSalesList.xaml",
+              "RelativeDocumentMoniker": "Pages\\Sales\\PageSalesList.xaml",
+              "ToolTip": "F:\\\u0411\u041F\u0422\\\u0414\u0438\u043F\u043B\u043E\u043C\\\u041C\u043E\u0434\u0443\u043B\u044C\\intfc\\Pages\\Sales\\PageSalesList.xaml",
+              "RelativeToolTip": "Pages\\Sales\\PageSalesList.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-03-18T09:55:03.396Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "PageSales.xaml",
+              "DocumentMoniker": "F:\\\u0411\u041F\u0422\\\u0414\u0438\u043F\u043B\u043E\u043C\\\u041C\u043E\u0434\u0443\u043B\u044C\\intfc\\Pages\\Sales\\PageSales.xaml",
+              "RelativeDocumentMoniker": "Pages\\Sales\\PageSales.xaml",
+              "ToolTip": "F:\\\u0411\u041F\u0422\\\u0414\u0438\u043F\u043B\u043E\u043C\\\u041C\u043E\u0434\u0443\u043B\u044C\\intfc\\Pages\\Sales\\PageSales.xaml",
+              "RelativeToolTip": "Pages\\Sales\\PageSales.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-03-18T09:41:37.333Z",
+              "EditorCaption": ""
+            }
+          ]
+        },
+        {
+          "DockedWidth": 66,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

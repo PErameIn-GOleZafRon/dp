@@ -1,0 +1,2759 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="Хранилище intModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Payment_Invoice_Status">
+          <Key>
+            <PropertyRef Name="PK_Status_ID" />
+          </Key>
+          <Property Name="PK_Status_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <EntityType Name="T_AccesRights">
+          <Key>
+            <PropertyRef Name="PK_Access_Rights_ID" />
+          </Key>
+          <Property Name="PK_Access_Rights_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="T_Bank">
+          <Key>
+            <PropertyRef Name="BIK" />
+          </Key>
+          <Property Name="BIK" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="Correspondent_Account" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="Bank_Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Name_For_Print" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="T_Categories">
+          <Key>
+            <PropertyRef Name="Category_ID" />
+          </Key>
+          <Property Name="Category_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Category_Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="T_Consumption_Products">
+          <Key>
+            <PropertyRef Name="PK_Record_ID" />
+          </Key>
+          <Property Name="PK_Record_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FK_Product_ID" Type="int" Nullable="false" />
+          <Property Name="Quantity" Type="int" Nullable="false" />
+          <Property Name="FK_Consumption_ID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="T_Customer_Order_Products">
+          <Key>
+            <PropertyRef Name="Entry_Number" />
+          </Key>
+          <Property Name="Entry_Number" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FK_Product" Type="int" Nullable="false" />
+          <Property Name="FK_Customer_Order" Type="int" Nullable="false" />
+          <Property Name="Quantity" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="T_Customer_Orders">
+          <Key>
+            <PropertyRef Name="PK_Order_ID" />
+          </Key>
+          <Property Name="PK_Order_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FK_Customer" Type="int" Nullable="false" />
+          <Property Name="Date" Type="datetime" Nullable="false" />
+          <Property Name="Price" Type="money" />
+          <Property Name="Comment" Type="nvarchar" MaxLength="200" />
+          <Property Name="FK_Manager" Type="int" Nullable="false" />
+          <Property Name="Document_Number" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="T_Customers">
+          <Key>
+            <PropertyRef Name="PK_Customer_ID" />
+          </Key>
+          <Property Name="PK_Customer_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="Name_For_Print" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="Organization" Type="bit" Nullable="false" />
+          <Property Name="INN" Type="nvarchar" MaxLength="12" />
+          <Property Name="KPP" Type="nvarchar" MaxLength="9" />
+          <Property Name="Аddress" Type="nvarchar" MaxLength="100" />
+          <Property Name="Phone_Number" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Mail_Addres" Type="nvarchar" MaxLength="100" />
+          <Property Name="Fax_Number" Type="nvarchar" MaxLength="100" />
+          <Property Name="Payment_Account" Type="nvarchar" MaxLength="20" />
+          <Property Name="FK_BIK" Type="nvarchar" MaxLength="20" />
+          <Property Name="OGRN" Type="nchar" MaxLength="13" />
+          <Property Name="OKPO" Type="nvarchar" MaxLength="10" />
+          <Property Name="OKVED" Type="nvarchar" MaxLength="100" />
+          <Property Name="EMAIL" Type="nvarchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="T_Internal_Сonsumption">
+          <Key>
+            <PropertyRef Name="PK_Consumption_ID" />
+          </Key>
+          <Property Name="PK_Consumption_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Date" Type="datetime" Nullable="false" />
+          <Property Name="Reason" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="T_LoginData">
+          <Key>
+            <PropertyRef Name="PK_Account_ID" />
+          </Key>
+          <Property Name="PK_Account_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Login" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Pass_Hash" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="Pass_Salt" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="FK_Access_Rights" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="T_Order_Products">
+          <Key>
+            <PropertyRef Name="PK_Entry_Number" />
+          </Key>
+          <Property Name="PK_Entry_Number" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FK_Product_ID" Type="int" Nullable="false" />
+          <Property Name="Price_With_NDS" Type="money" />
+          <Property Name="NDS_Percentage" Type="int" Nullable="false" />
+          <Property Name="NDS" Type="money" />
+          <Property Name="Price_Without_NDS" Type="money" />
+          <Property Name="FK_Order_ID" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Quantity" Type="float" />
+        </EntityType>
+        <EntityType Name="T_Orders_To_Suppliers">
+          <Key>
+            <PropertyRef Name="PK_Order_ID" />
+          </Key>
+          <Property Name="PK_Order_ID" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Order_Date" Type="datetime" Nullable="false" />
+          <Property Name="Order_Price" Type="money" />
+          <Property Name="FK_Supplier" Type="int" Nullable="false" />
+          <Property Name="Comment" Type="nvarchar" MaxLength="1000" />
+          <Property Name="FK_Manager" Type="int" Nullable="false" />
+          <Property Name="Document_Number" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="T_Payment_Invoices">
+          <Key>
+            <PropertyRef Name="PK_Invoice_ID" />
+          </Key>
+          <Property Name="PK_Invoice_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FK_Customer" Type="int" Nullable="false" />
+          <Property Name="FK_Status" Type="int" Nullable="false" />
+          <Property Name="FK_T_Sale_Of_Goods_And_Services" Type="int" Nullable="false" />
+          <Property Name="Amount_To_Be_Paid" Type="money" />
+        </EntityType>
+        <EntityType Name="T_Product_Serial_Numbers">
+          <Key>
+            <PropertyRef Name="PK_Record_ID" />
+          </Key>
+          <Property Name="PK_Record_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FK_SN" Type="int" Nullable="false" />
+          <Property Name="FK_Product" Type="int" Nullable="false" />
+          <Property Name="FK_SN_Status" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="T_ProductList">
+          <Key>
+            <PropertyRef Name="PK_Product_ID" />
+          </Key>
+          <Property Name="PK_Product_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Product_Name" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="Price" Type="money" />
+          <Property Name="Quantity_In_Stock" Type="float" />
+          <Property Name="Warranty_Period" Type="float" />
+          <Property Name="For_Repairs" Type="bit" Nullable="false" />
+          <Property Name="Name_For_Print" Type="nvarchar" MaxLength="150" />
+          <Property Name="FK_Category" Type="int" />
+          <Property Name="Barcode" Type="nvarchar" MaxLength="30" />
+        </EntityType>
+        <EntityType Name="T_Purche_Products">
+          <Key>
+            <PropertyRef Name="PK_Record_ID" />
+          </Key>
+          <Property Name="PK_Record_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FK_Purche_Product" Type="int" Nullable="false" />
+          <Property Name="FK_Purche" Type="int" Nullable="false" />
+          <Property Name="FK_SN" Type="int" />
+          <Property Name="Quantity" Type="float" />
+        </EntityType>
+        <EntityType Name="T_PurcheStatus">
+          <Key>
+            <PropertyRef Name="PK_Status_ID" />
+          </Key>
+          <Property Name="PK_Status_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Status_Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="T_Receipt_Products">
+          <Key>
+            <PropertyRef Name="PK_Entry_Number" />
+          </Key>
+          <Property Name="PK_Entry_Number" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FK_Product_ID" Type="int" Nullable="false" />
+          <Property Name="Price_With_NDS" Type="money" />
+          <Property Name="Country_Of_Origin" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="GTD" Type="nvarchar" MaxLength="23" />
+          <Property Name="NDS_Percentage" Type="int" />
+          <Property Name="NDS" Type="money" />
+          <Property Name="Price_Without_NDS" Type="money" />
+          <Property Name="FK_Receipt_ID" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Quantity" Type="float" />
+        </EntityType>
+        <EntityType Name="T_Receipts_Of_Goods_And_Services">
+          <Key>
+            <PropertyRef Name="PK_Receipt_ID" />
+          </Key>
+          <Property Name="PK_Receipt_ID" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Receipt_Date" Type="datetime" Nullable="false" />
+          <Property Name="Receipt_Price" Type="money" />
+          <Property Name="FK_Supplier" Type="int" Nullable="false" />
+          <Property Name="Comment" Type="nvarchar(max)" />
+          <Property Name="FK_Order_ID" Type="nchar" MaxLength="10" Nullable="false" />
+          <Property Name="FK_Manager" Type="int" Nullable="false" />
+          <Property Name="Document_Number" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="T_RepairProducts">
+          <Key>
+            <PropertyRef Name="PK_Record_ID" />
+          </Key>
+          <Property Name="PK_Record_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FK_Repair_ID" Type="int" Nullable="false" />
+          <Property Name="FK_Product_ID" Type="int" Nullable="false" />
+          <Property Name="Quantity" Type="int" Nullable="false" />
+          <Property Name="FK_SN" Type="int" />
+        </EntityType>
+        <EntityType Name="T_Repairs">
+          <Key>
+            <PropertyRef Name="PK_Request_Number" />
+          </Key>
+          <Property Name="PK_Request_Number" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FK_Customer" Type="int" Nullable="false" />
+          <Property Name="FK_Responsible_Staff" Type="int" Nullable="false" />
+          <Property Name="FK_Request_Product" Type="int" Nullable="false" />
+          <Property Name="Request_Reason" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="FK_Manager" Type="int" Nullable="false" />
+          <Property Name="FK_Status" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="T_RepairStatus">
+          <Key>
+            <PropertyRef Name="PK_Status_ID" />
+          </Key>
+          <Property Name="PK_Status_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Status_Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="T_Sale_Of_Goods_And_Services">
+          <Key>
+            <PropertyRef Name="PK_Sale_ID" />
+          </Key>
+          <Property Name="PK_Sale_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FK_Customer" Type="int" Nullable="false" />
+          <Property Name="Date" Type="datetime" Nullable="false" />
+          <Property Name="Price" Type="money" />
+          <Property Name="Comment" Type="nvarchar" MaxLength="200" />
+          <Property Name="FK_Manager" Type="int" Nullable="false" />
+          <Property Name="Document_Number" Type="nvarchar" MaxLength="50" />
+          <Property Name="FK_Customer_Order" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="T_Sale_Of_Goods_And_Services_Products">
+          <Key>
+            <PropertyRef Name="Entry_Number" />
+          </Key>
+          <Property Name="Entry_Number" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FK_Product" Type="int" Nullable="false" />
+          <Property Name="FK_T_Sale_Of_Goods_And_Services" Type="int" Nullable="false" />
+          <Property Name="Quantity" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="T_Serial_Numbers">
+          <Key>
+            <PropertyRef Name="PK_SN_ID" />
+          </Key>
+          <Property Name="PK_SN_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Serial_Numner" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="T_Sessions">
+          <Key>
+            <PropertyRef Name="PK_Session_ID" />
+          </Key>
+          <Property Name="PK_Session_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FK_Account" Type="int" Nullable="false" />
+          <Property Name="FK_Status" Type="int" Nullable="false" />
+          <Property Name="Date" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="T_SessionStatus">
+          <Key>
+            <PropertyRef Name="PK_Status_ID" />
+          </Key>
+          <Property Name="PK_Status_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="T_SN_Status">
+          <Key>
+            <PropertyRef Name="PK_Status_ID" />
+          </Key>
+          <Property Name="PK_Status_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Status" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="T_StaffList">
+          <Key>
+            <PropertyRef Name="PK_Staff_ID" />
+          </Key>
+          <Property Name="PK_Staff_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Staff_Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="FK_Staff_Position" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="T_StaffPosition">
+          <Key>
+            <PropertyRef Name="PK_Position_ID" />
+          </Key>
+          <Property Name="PK_Position_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Position_Name" Type="nvarchar" MaxLength="30" Nullable="false" />
+        </EntityType>
+        <EntityType Name="T_Suppliers">
+          <Key>
+            <PropertyRef Name="PK_Supplifer_ID" />
+          </Key>
+          <Property Name="PK_Supplifer_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="Name_For_Print" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="INN" Type="nvarchar" MaxLength="20" />
+          <Property Name="KPP" Type="nvarchar" MaxLength="20" />
+          <Property Name="Payment_Account" Type="nvarchar" MaxLength="20" />
+          <Property Name="FK_BIK" Type="nvarchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="T_СompletedPurchasesList">
+          <Key>
+            <PropertyRef Name="PK_Purchase_ID" />
+          </Key>
+          <Property Name="PK_Purchase_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Extended_Warranty" Type="bit" Nullable="false" />
+          <Property Name="Date_Of_Purchase" Type="date" Nullable="false" />
+          <Property Name="FK_Rurche_Status" Type="int" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_T_Consumption_Products_T_Internal_Сonsumption">
+          <End Role="T_Internal_Сonsumption" Type="Self.T_Internal_Сonsumption" Multiplicity="1" />
+          <End Role="T_Consumption_Products" Type="Self.T_Consumption_Products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_Internal_Сonsumption">
+              <PropertyRef Name="PK_Consumption_ID" />
+            </Principal>
+            <Dependent Role="T_Consumption_Products">
+              <PropertyRef Name="FK_Consumption_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Consumption_Products_T_ProductList">
+          <End Role="T_ProductList" Type="Self.T_ProductList" Multiplicity="1" />
+          <End Role="T_Consumption_Products" Type="Self.T_Consumption_Products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_ProductList">
+              <PropertyRef Name="PK_Product_ID" />
+            </Principal>
+            <Dependent Role="T_Consumption_Products">
+              <PropertyRef Name="FK_Product_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Customer_Order_Products_T_Customer_Orders">
+          <End Role="T_Customer_Orders" Type="Self.T_Customer_Orders" Multiplicity="1" />
+          <End Role="T_Customer_Order_Products" Type="Self.T_Customer_Order_Products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_Customer_Orders">
+              <PropertyRef Name="PK_Order_ID" />
+            </Principal>
+            <Dependent Role="T_Customer_Order_Products">
+              <PropertyRef Name="FK_Customer_Order" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Customer_Order_Products_T_ProductList">
+          <End Role="T_ProductList" Type="Self.T_ProductList" Multiplicity="1" />
+          <End Role="T_Customer_Order_Products" Type="Self.T_Customer_Order_Products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_ProductList">
+              <PropertyRef Name="PK_Product_ID" />
+            </Principal>
+            <Dependent Role="T_Customer_Order_Products">
+              <PropertyRef Name="FK_Product" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Customer_Orders_T_Customers">
+          <End Role="T_Customers" Type="Self.T_Customers" Multiplicity="1" />
+          <End Role="T_Customer_Orders" Type="Self.T_Customer_Orders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_Customers">
+              <PropertyRef Name="PK_Customer_ID" />
+            </Principal>
+            <Dependent Role="T_Customer_Orders">
+              <PropertyRef Name="FK_Customer" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Customer_Orders_T_StaffList">
+          <End Role="T_StaffList" Type="Self.T_StaffList" Multiplicity="1" />
+          <End Role="T_Customer_Orders" Type="Self.T_Customer_Orders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_StaffList">
+              <PropertyRef Name="PK_Staff_ID" />
+            </Principal>
+            <Dependent Role="T_Customer_Orders">
+              <PropertyRef Name="FK_Manager" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_CustomerInquiries_T_Customers">
+          <End Role="T_Customers" Type="Self.T_Customers" Multiplicity="1" />
+          <End Role="T_Repairs" Type="Self.T_Repairs" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_Customers">
+              <PropertyRef Name="PK_Customer_ID" />
+            </Principal>
+            <Dependent Role="T_Repairs">
+              <PropertyRef Name="FK_Customer" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_CustomerInquiries_T_ProductList">
+          <End Role="T_ProductList" Type="Self.T_ProductList" Multiplicity="1" />
+          <End Role="T_Repairs" Type="Self.T_Repairs" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_ProductList">
+              <PropertyRef Name="PK_Product_ID" />
+            </Principal>
+            <Dependent Role="T_Repairs">
+              <PropertyRef Name="FK_Request_Product" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_CustomerInquiries_T_RepairStatus">
+          <End Role="T_RepairStatus" Type="Self.T_RepairStatus" Multiplicity="1" />
+          <End Role="T_Repairs" Type="Self.T_Repairs" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_RepairStatus">
+              <PropertyRef Name="PK_Status_ID" />
+            </Principal>
+            <Dependent Role="T_Repairs">
+              <PropertyRef Name="FK_Status" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_CustomerInquiries_T_StaffList">
+          <End Role="T_StaffList" Type="Self.T_StaffList" Multiplicity="1" />
+          <End Role="T_Repairs" Type="Self.T_Repairs" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_StaffList">
+              <PropertyRef Name="PK_Staff_ID" />
+            </Principal>
+            <Dependent Role="T_Repairs">
+              <PropertyRef Name="FK_Responsible_Staff" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_CustomerInquiries_T_StaffList1">
+          <End Role="T_StaffList" Type="Self.T_StaffList" Multiplicity="1" />
+          <End Role="T_Repairs" Type="Self.T_Repairs" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_StaffList">
+              <PropertyRef Name="PK_Staff_ID" />
+            </Principal>
+            <Dependent Role="T_Repairs">
+              <PropertyRef Name="FK_Manager" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Customers_T_Bank">
+          <End Role="T_Bank" Type="Self.T_Bank" Multiplicity="0..1" />
+          <End Role="T_Customers" Type="Self.T_Customers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_Bank">
+              <PropertyRef Name="BIK" />
+            </Principal>
+            <Dependent Role="T_Customers">
+              <PropertyRef Name="FK_BIK" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_LoginData_T_AccesRights">
+          <End Role="T_AccesRights" Type="Self.T_AccesRights" Multiplicity="1" />
+          <End Role="T_LoginData" Type="Self.T_LoginData" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_AccesRights">
+              <PropertyRef Name="PK_Access_Rights_ID" />
+            </Principal>
+            <Dependent Role="T_LoginData">
+              <PropertyRef Name="FK_Access_Rights" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Order_Products_T_Orders_To_Suppliers">
+          <End Role="T_Orders_To_Suppliers" Type="Self.T_Orders_To_Suppliers" Multiplicity="1" />
+          <End Role="T_Order_Products" Type="Self.T_Order_Products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_Orders_To_Suppliers">
+              <PropertyRef Name="PK_Order_ID" />
+            </Principal>
+            <Dependent Role="T_Order_Products">
+              <PropertyRef Name="FK_Order_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Order_Products_T_ProductList">
+          <End Role="T_ProductList" Type="Self.T_ProductList" Multiplicity="1" />
+          <End Role="T_Order_Products" Type="Self.T_Order_Products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_ProductList">
+              <PropertyRef Name="PK_Product_ID" />
+            </Principal>
+            <Dependent Role="T_Order_Products">
+              <PropertyRef Name="FK_Product_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Orders_To_Suppliers_T_StaffList">
+          <End Role="T_StaffList" Type="Self.T_StaffList" Multiplicity="1" />
+          <End Role="T_Orders_To_Suppliers" Type="Self.T_Orders_To_Suppliers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_StaffList">
+              <PropertyRef Name="PK_Staff_ID" />
+            </Principal>
+            <Dependent Role="T_Orders_To_Suppliers">
+              <PropertyRef Name="FK_Manager" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Orders_To_Suppliers_T_Suppliers">
+          <End Role="T_Suppliers" Type="Self.T_Suppliers" Multiplicity="1" />
+          <End Role="T_Orders_To_Suppliers" Type="Self.T_Orders_To_Suppliers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_Suppliers">
+              <PropertyRef Name="PK_Supplifer_ID" />
+            </Principal>
+            <Dependent Role="T_Orders_To_Suppliers">
+              <PropertyRef Name="FK_Supplier" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Payment_Invoices_Payment_Invoice_Status">
+          <End Role="Payment_Invoice_Status" Type="Self.Payment_Invoice_Status" Multiplicity="1" />
+          <End Role="T_Payment_Invoices" Type="Self.T_Payment_Invoices" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Payment_Invoice_Status">
+              <PropertyRef Name="PK_Status_ID" />
+            </Principal>
+            <Dependent Role="T_Payment_Invoices">
+              <PropertyRef Name="FK_Status" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Payment_Invoices_T_Customers">
+          <End Role="T_Customers" Type="Self.T_Customers" Multiplicity="1" />
+          <End Role="T_Payment_Invoices" Type="Self.T_Payment_Invoices" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_Customers">
+              <PropertyRef Name="PK_Customer_ID" />
+            </Principal>
+            <Dependent Role="T_Payment_Invoices">
+              <PropertyRef Name="FK_Customer" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Payment_Invoices_T_Sale_Of_Goods_And_Services">
+          <End Role="T_Sale_Of_Goods_And_Services" Type="Self.T_Sale_Of_Goods_And_Services" Multiplicity="1" />
+          <End Role="T_Payment_Invoices" Type="Self.T_Payment_Invoices" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_Sale_Of_Goods_And_Services">
+              <PropertyRef Name="PK_Sale_ID" />
+            </Principal>
+            <Dependent Role="T_Payment_Invoices">
+              <PropertyRef Name="FK_T_Sale_Of_Goods_And_Services" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Product_Serial_Numbers_T_ProductList">
+          <End Role="T_ProductList" Type="Self.T_ProductList" Multiplicity="1" />
+          <End Role="T_Product_Serial_Numbers" Type="Self.T_Product_Serial_Numbers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_ProductList">
+              <PropertyRef Name="PK_Product_ID" />
+            </Principal>
+            <Dependent Role="T_Product_Serial_Numbers">
+              <PropertyRef Name="FK_Product" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Product_Serial_Numbers_T_Serial_Numbers">
+          <End Role="T_Serial_Numbers" Type="Self.T_Serial_Numbers" Multiplicity="1" />
+          <End Role="T_Product_Serial_Numbers" Type="Self.T_Product_Serial_Numbers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_Serial_Numbers">
+              <PropertyRef Name="PK_SN_ID" />
+            </Principal>
+            <Dependent Role="T_Product_Serial_Numbers">
+              <PropertyRef Name="FK_SN" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Product_Serial_Numbers_T_SN_Status">
+          <End Role="T_SN_Status" Type="Self.T_SN_Status" Multiplicity="1" />
+          <End Role="T_Product_Serial_Numbers" Type="Self.T_Product_Serial_Numbers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_SN_Status">
+              <PropertyRef Name="PK_Status_ID" />
+            </Principal>
+            <Dependent Role="T_Product_Serial_Numbers">
+              <PropertyRef Name="FK_SN_Status" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_ProductList_T_Categories">
+          <End Role="T_Categories" Type="Self.T_Categories" Multiplicity="0..1" />
+          <End Role="T_ProductList" Type="Self.T_ProductList" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_Categories">
+              <PropertyRef Name="Category_ID" />
+            </Principal>
+            <Dependent Role="T_ProductList">
+              <PropertyRef Name="FK_Category" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Purche_Products_T_ProductList">
+          <End Role="T_ProductList" Type="Self.T_ProductList" Multiplicity="1" />
+          <End Role="T_Purche_Products" Type="Self.T_Purche_Products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_ProductList">
+              <PropertyRef Name="PK_Product_ID" />
+            </Principal>
+            <Dependent Role="T_Purche_Products">
+              <PropertyRef Name="FK_Purche_Product" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Purche_Products_T_Serial_Numbers">
+          <End Role="T_Serial_Numbers" Type="Self.T_Serial_Numbers" Multiplicity="0..1" />
+          <End Role="T_Purche_Products" Type="Self.T_Purche_Products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_Serial_Numbers">
+              <PropertyRef Name="PK_SN_ID" />
+            </Principal>
+            <Dependent Role="T_Purche_Products">
+              <PropertyRef Name="FK_SN" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Purche_Products_T_СompletedPurchasesList">
+          <End Role="T_СompletedPurchasesList" Type="Self.T_СompletedPurchasesList" Multiplicity="1" />
+          <End Role="T_Purche_Products" Type="Self.T_Purche_Products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_СompletedPurchasesList">
+              <PropertyRef Name="PK_Purchase_ID" />
+            </Principal>
+            <Dependent Role="T_Purche_Products">
+              <PropertyRef Name="FK_Purche" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Receipt_Products_T_ProductList">
+          <End Role="T_ProductList" Type="Self.T_ProductList" Multiplicity="1" />
+          <End Role="T_Receipt_Products" Type="Self.T_Receipt_Products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_ProductList">
+              <PropertyRef Name="PK_Product_ID" />
+            </Principal>
+            <Dependent Role="T_Receipt_Products">
+              <PropertyRef Name="FK_Product_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Receipt_Products_T_Receipts_Of_Goods_And_Services">
+          <End Role="T_Receipts_Of_Goods_And_Services" Type="Self.T_Receipts_Of_Goods_And_Services" Multiplicity="1" />
+          <End Role="T_Receipt_Products" Type="Self.T_Receipt_Products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_Receipts_Of_Goods_And_Services">
+              <PropertyRef Name="PK_Receipt_ID" />
+            </Principal>
+            <Dependent Role="T_Receipt_Products">
+              <PropertyRef Name="FK_Receipt_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Receipts_Of_Goods_And_Services_T_StaffList">
+          <End Role="T_StaffList" Type="Self.T_StaffList" Multiplicity="1" />
+          <End Role="T_Receipts_Of_Goods_And_Services" Type="Self.T_Receipts_Of_Goods_And_Services" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_StaffList">
+              <PropertyRef Name="PK_Staff_ID" />
+            </Principal>
+            <Dependent Role="T_Receipts_Of_Goods_And_Services">
+              <PropertyRef Name="FK_Manager" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Receipts_Of_Goods_And_Services_T_Suppliers">
+          <End Role="T_Suppliers" Type="Self.T_Suppliers" Multiplicity="1" />
+          <End Role="T_Receipts_Of_Goods_And_Services" Type="Self.T_Receipts_Of_Goods_And_Services" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_Suppliers">
+              <PropertyRef Name="PK_Supplifer_ID" />
+            </Principal>
+            <Dependent Role="T_Receipts_Of_Goods_And_Services">
+              <PropertyRef Name="FK_Supplier" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_RepairProducts_T_ProductList">
+          <End Role="T_ProductList" Type="Self.T_ProductList" Multiplicity="1" />
+          <End Role="T_RepairProducts" Type="Self.T_RepairProducts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_ProductList">
+              <PropertyRef Name="PK_Product_ID" />
+            </Principal>
+            <Dependent Role="T_RepairProducts">
+              <PropertyRef Name="FK_Product_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_RepairProducts_T_Repairs">
+          <End Role="T_Repairs" Type="Self.T_Repairs" Multiplicity="1" />
+          <End Role="T_RepairProducts" Type="Self.T_RepairProducts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_Repairs">
+              <PropertyRef Name="PK_Request_Number" />
+            </Principal>
+            <Dependent Role="T_RepairProducts">
+              <PropertyRef Name="FK_Repair_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_RepairProducts_T_Serial_Numbers">
+          <End Role="T_Serial_Numbers" Type="Self.T_Serial_Numbers" Multiplicity="0..1" />
+          <End Role="T_RepairProducts" Type="Self.T_RepairProducts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_Serial_Numbers">
+              <PropertyRef Name="PK_SN_ID" />
+            </Principal>
+            <Dependent Role="T_RepairProducts">
+              <PropertyRef Name="FK_SN" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Sale_Of_Goods_And_Services_Products_T_ProductList">
+          <End Role="T_ProductList" Type="Self.T_ProductList" Multiplicity="1" />
+          <End Role="T_Sale_Of_Goods_And_Services_Products" Type="Self.T_Sale_Of_Goods_And_Services_Products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_ProductList">
+              <PropertyRef Name="PK_Product_ID" />
+            </Principal>
+            <Dependent Role="T_Sale_Of_Goods_And_Services_Products">
+              <PropertyRef Name="FK_Product" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Sale_Of_Goods_And_Services_Products_T_Sale_Of_Goods_And_Services">
+          <End Role="T_Sale_Of_Goods_And_Services" Type="Self.T_Sale_Of_Goods_And_Services" Multiplicity="1" />
+          <End Role="T_Sale_Of_Goods_And_Services_Products" Type="Self.T_Sale_Of_Goods_And_Services_Products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_Sale_Of_Goods_And_Services">
+              <PropertyRef Name="PK_Sale_ID" />
+            </Principal>
+            <Dependent Role="T_Sale_Of_Goods_And_Services_Products">
+              <PropertyRef Name="FK_T_Sale_Of_Goods_And_Services" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Sale_Of_Goods_And_Services_T_Customer_Orders">
+          <End Role="T_Customer_Orders" Type="Self.T_Customer_Orders" Multiplicity="1" />
+          <End Role="T_Sale_Of_Goods_And_Services" Type="Self.T_Sale_Of_Goods_And_Services" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_Customer_Orders">
+              <PropertyRef Name="PK_Order_ID" />
+            </Principal>
+            <Dependent Role="T_Sale_Of_Goods_And_Services">
+              <PropertyRef Name="FK_Customer_Order" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Sale_Of_Goods_And_Services_T_Customers">
+          <End Role="T_Customers" Type="Self.T_Customers" Multiplicity="1" />
+          <End Role="T_Sale_Of_Goods_And_Services" Type="Self.T_Sale_Of_Goods_And_Services" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_Customers">
+              <PropertyRef Name="PK_Customer_ID" />
+            </Principal>
+            <Dependent Role="T_Sale_Of_Goods_And_Services">
+              <PropertyRef Name="FK_Customer" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Sale_Of_Goods_And_Services_T_StaffList">
+          <End Role="T_StaffList" Type="Self.T_StaffList" Multiplicity="1" />
+          <End Role="T_Sale_Of_Goods_And_Services" Type="Self.T_Sale_Of_Goods_And_Services" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_StaffList">
+              <PropertyRef Name="PK_Staff_ID" />
+            </Principal>
+            <Dependent Role="T_Sale_Of_Goods_And_Services">
+              <PropertyRef Name="FK_Manager" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Sessions_T_LoginData">
+          <End Role="T_LoginData" Type="Self.T_LoginData" Multiplicity="1" />
+          <End Role="T_Sessions" Type="Self.T_Sessions" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_LoginData">
+              <PropertyRef Name="PK_Account_ID" />
+            </Principal>
+            <Dependent Role="T_Sessions">
+              <PropertyRef Name="FK_Account" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Sessions_T_SessionStatus">
+          <End Role="T_SessionStatus" Type="Self.T_SessionStatus" Multiplicity="1" />
+          <End Role="T_Sessions" Type="Self.T_Sessions" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_SessionStatus">
+              <PropertyRef Name="PK_Status_ID" />
+            </Principal>
+            <Dependent Role="T_Sessions">
+              <PropertyRef Name="FK_Status" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_StaffList_T_StaffPosition">
+          <End Role="T_StaffPosition" Type="Self.T_StaffPosition" Multiplicity="1" />
+          <End Role="T_StaffList" Type="Self.T_StaffList" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_StaffPosition">
+              <PropertyRef Name="PK_Position_ID" />
+            </Principal>
+            <Dependent Role="T_StaffList">
+              <PropertyRef Name="FK_Staff_Position" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Suppliers_T_Bank">
+          <End Role="T_Bank" Type="Self.T_Bank" Multiplicity="0..1" />
+          <End Role="T_Suppliers" Type="Self.T_Suppliers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_Bank">
+              <PropertyRef Name="BIK" />
+            </Principal>
+            <Dependent Role="T_Suppliers">
+              <PropertyRef Name="FK_BIK" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_СompletedPurchasesList_T_PurcheStatus">
+          <End Role="T_PurcheStatus" Type="Self.T_PurcheStatus" Multiplicity="1" />
+          <End Role="T_СompletedPurchasesList" Type="Self.T_СompletedPurchasesList" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_PurcheStatus">
+              <PropertyRef Name="PK_Status_ID" />
+            </Principal>
+            <Dependent Role="T_СompletedPurchasesList">
+              <PropertyRef Name="FK_Rurche_Status" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Function Name="AddOrderWithProducts" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Supplifer" Type="int" Mode="In" />
+          <Parameter Name="Comment" Type="nvarchar" Mode="In" />
+          <Parameter Name="Manager" Type="int" Mode="In" />
+          <Parameter Name="Document" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="CalculateDays" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" ReturnType="nchar">
+          <Parameter Name="data_dogovora" Type="datetime" Mode="In" />
+          <Parameter Name="data_vozvrata" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="CalculateDays1" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" ReturnType="nchar">
+          <Parameter Name="data_dogovora" Type="datetime" Mode="In" />
+          <Parameter Name="data_vozvrata" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="fd" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" ReturnType="nchar">
+          <Parameter Name="data_dogovora" Type="datetime" Mode="In" />
+          <Parameter Name="data_vozvrata" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="fn_diagramobjects" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" ReturnType="int" />
+        <Function Name="proc_create_purchase_with_products" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Extended_Warranty" Type="bit" Mode="In" />
+          <Parameter Name="Products" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="SerialNumbers" Type="nvarchar(max)" Mode="In" />
+        </Function>
+        <Function Name="sp_alterdiagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+          <Parameter Name="version" Type="int" Mode="In" />
+          <Parameter Name="definition" Type="varbinary(max)" Mode="In" />
+        </Function>
+        <Function Name="sp_creatediagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+          <Parameter Name="version" Type="int" Mode="In" />
+          <Parameter Name="definition" Type="varbinary(max)" Mode="In" />
+        </Function>
+        <Function Name="sp_dropdiagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_helpdiagramdefinition" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_helpdiagrams" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_renamediagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+          <Parameter Name="new_diagramname" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="sp_upgraddiagrams" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <EntityContainer Name="Хранилище intModelContainer">
+          <EntitySet Name="Payment_Invoice_Status" EntityType="Self.Payment_Invoice_Status" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="T_AccesRights" EntityType="Self.T_AccesRights" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="T_Bank" EntityType="Self.T_Bank" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="T_Categories" EntityType="Self.T_Categories" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="T_Consumption_Products" EntityType="Self.T_Consumption_Products" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="T_Customer_Order_Products" EntityType="Self.T_Customer_Order_Products" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="T_Customer_Orders" EntityType="Self.T_Customer_Orders" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="T_Customers" EntityType="Self.T_Customers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="T_Internal_Сonsumption" EntityType="Self.T_Internal_Сonsumption" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="T_LoginData" EntityType="Self.T_LoginData" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="T_Order_Products" EntityType="Self.T_Order_Products" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="T_Orders_To_Suppliers" EntityType="Self.T_Orders_To_Suppliers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="T_Payment_Invoices" EntityType="Self.T_Payment_Invoices" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="T_Product_Serial_Numbers" EntityType="Self.T_Product_Serial_Numbers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="T_ProductList" EntityType="Self.T_ProductList" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="T_Purche_Products" EntityType="Self.T_Purche_Products" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="T_PurcheStatus" EntityType="Self.T_PurcheStatus" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="T_Receipt_Products" EntityType="Self.T_Receipt_Products" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="T_Receipts_Of_Goods_And_Services" EntityType="Self.T_Receipts_Of_Goods_And_Services" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="T_RepairProducts" EntityType="Self.T_RepairProducts" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="T_Repairs" EntityType="Self.T_Repairs" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="T_RepairStatus" EntityType="Self.T_RepairStatus" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="T_Sale_Of_Goods_And_Services" EntityType="Self.T_Sale_Of_Goods_And_Services" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="T_Sale_Of_Goods_And_Services_Products" EntityType="Self.T_Sale_Of_Goods_And_Services_Products" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="T_Serial_Numbers" EntityType="Self.T_Serial_Numbers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="T_Sessions" EntityType="Self.T_Sessions" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="T_SessionStatus" EntityType="Self.T_SessionStatus" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="T_SN_Status" EntityType="Self.T_SN_Status" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="T_StaffList" EntityType="Self.T_StaffList" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="T_StaffPosition" EntityType="Self.T_StaffPosition" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="T_Suppliers" EntityType="Self.T_Suppliers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="T_СompletedPurchasesList" EntityType="Self.T_СompletedPurchasesList" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_T_Consumption_Products_T_Internal_Сonsumption" Association="Self.FK_T_Consumption_Products_T_Internal_Сonsumption">
+            <End Role="T_Internal_Сonsumption" EntitySet="T_Internal_Сonsumption" />
+            <End Role="T_Consumption_Products" EntitySet="T_Consumption_Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Consumption_Products_T_ProductList" Association="Self.FK_T_Consumption_Products_T_ProductList">
+            <End Role="T_ProductList" EntitySet="T_ProductList" />
+            <End Role="T_Consumption_Products" EntitySet="T_Consumption_Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Customer_Order_Products_T_Customer_Orders" Association="Self.FK_T_Customer_Order_Products_T_Customer_Orders">
+            <End Role="T_Customer_Orders" EntitySet="T_Customer_Orders" />
+            <End Role="T_Customer_Order_Products" EntitySet="T_Customer_Order_Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Customer_Order_Products_T_ProductList" Association="Self.FK_T_Customer_Order_Products_T_ProductList">
+            <End Role="T_ProductList" EntitySet="T_ProductList" />
+            <End Role="T_Customer_Order_Products" EntitySet="T_Customer_Order_Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Customer_Orders_T_Customers" Association="Self.FK_T_Customer_Orders_T_Customers">
+            <End Role="T_Customers" EntitySet="T_Customers" />
+            <End Role="T_Customer_Orders" EntitySet="T_Customer_Orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Customer_Orders_T_StaffList" Association="Self.FK_T_Customer_Orders_T_StaffList">
+            <End Role="T_StaffList" EntitySet="T_StaffList" />
+            <End Role="T_Customer_Orders" EntitySet="T_Customer_Orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_CustomerInquiries_T_Customers" Association="Self.FK_T_CustomerInquiries_T_Customers">
+            <End Role="T_Customers" EntitySet="T_Customers" />
+            <End Role="T_Repairs" EntitySet="T_Repairs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_CustomerInquiries_T_ProductList" Association="Self.FK_T_CustomerInquiries_T_ProductList">
+            <End Role="T_ProductList" EntitySet="T_ProductList" />
+            <End Role="T_Repairs" EntitySet="T_Repairs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_CustomerInquiries_T_RepairStatus" Association="Self.FK_T_CustomerInquiries_T_RepairStatus">
+            <End Role="T_RepairStatus" EntitySet="T_RepairStatus" />
+            <End Role="T_Repairs" EntitySet="T_Repairs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_CustomerInquiries_T_StaffList" Association="Self.FK_T_CustomerInquiries_T_StaffList">
+            <End Role="T_StaffList" EntitySet="T_StaffList" />
+            <End Role="T_Repairs" EntitySet="T_Repairs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_CustomerInquiries_T_StaffList1" Association="Self.FK_T_CustomerInquiries_T_StaffList1">
+            <End Role="T_StaffList" EntitySet="T_StaffList" />
+            <End Role="T_Repairs" EntitySet="T_Repairs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Customers_T_Bank" Association="Self.FK_T_Customers_T_Bank">
+            <End Role="T_Bank" EntitySet="T_Bank" />
+            <End Role="T_Customers" EntitySet="T_Customers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_LoginData_T_AccesRights" Association="Self.FK_T_LoginData_T_AccesRights">
+            <End Role="T_AccesRights" EntitySet="T_AccesRights" />
+            <End Role="T_LoginData" EntitySet="T_LoginData" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Order_Products_T_Orders_To_Suppliers" Association="Self.FK_T_Order_Products_T_Orders_To_Suppliers">
+            <End Role="T_Orders_To_Suppliers" EntitySet="T_Orders_To_Suppliers" />
+            <End Role="T_Order_Products" EntitySet="T_Order_Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Order_Products_T_ProductList" Association="Self.FK_T_Order_Products_T_ProductList">
+            <End Role="T_ProductList" EntitySet="T_ProductList" />
+            <End Role="T_Order_Products" EntitySet="T_Order_Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Orders_To_Suppliers_T_StaffList" Association="Self.FK_T_Orders_To_Suppliers_T_StaffList">
+            <End Role="T_StaffList" EntitySet="T_StaffList" />
+            <End Role="T_Orders_To_Suppliers" EntitySet="T_Orders_To_Suppliers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Orders_To_Suppliers_T_Suppliers" Association="Self.FK_T_Orders_To_Suppliers_T_Suppliers">
+            <End Role="T_Suppliers" EntitySet="T_Suppliers" />
+            <End Role="T_Orders_To_Suppliers" EntitySet="T_Orders_To_Suppliers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Payment_Invoices_Payment_Invoice_Status" Association="Self.FK_T_Payment_Invoices_Payment_Invoice_Status">
+            <End Role="Payment_Invoice_Status" EntitySet="Payment_Invoice_Status" />
+            <End Role="T_Payment_Invoices" EntitySet="T_Payment_Invoices" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Payment_Invoices_T_Customers" Association="Self.FK_T_Payment_Invoices_T_Customers">
+            <End Role="T_Customers" EntitySet="T_Customers" />
+            <End Role="T_Payment_Invoices" EntitySet="T_Payment_Invoices" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Payment_Invoices_T_Sale_Of_Goods_And_Services" Association="Self.FK_T_Payment_Invoices_T_Sale_Of_Goods_And_Services">
+            <End Role="T_Sale_Of_Goods_And_Services" EntitySet="T_Sale_Of_Goods_And_Services" />
+            <End Role="T_Payment_Invoices" EntitySet="T_Payment_Invoices" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Product_Serial_Numbers_T_ProductList" Association="Self.FK_T_Product_Serial_Numbers_T_ProductList">
+            <End Role="T_ProductList" EntitySet="T_ProductList" />
+            <End Role="T_Product_Serial_Numbers" EntitySet="T_Product_Serial_Numbers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Product_Serial_Numbers_T_Serial_Numbers" Association="Self.FK_T_Product_Serial_Numbers_T_Serial_Numbers">
+            <End Role="T_Serial_Numbers" EntitySet="T_Serial_Numbers" />
+            <End Role="T_Product_Serial_Numbers" EntitySet="T_Product_Serial_Numbers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Product_Serial_Numbers_T_SN_Status" Association="Self.FK_T_Product_Serial_Numbers_T_SN_Status">
+            <End Role="T_SN_Status" EntitySet="T_SN_Status" />
+            <End Role="T_Product_Serial_Numbers" EntitySet="T_Product_Serial_Numbers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_ProductList_T_Categories" Association="Self.FK_T_ProductList_T_Categories">
+            <End Role="T_Categories" EntitySet="T_Categories" />
+            <End Role="T_ProductList" EntitySet="T_ProductList" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Purche_Products_T_ProductList" Association="Self.FK_T_Purche_Products_T_ProductList">
+            <End Role="T_ProductList" EntitySet="T_ProductList" />
+            <End Role="T_Purche_Products" EntitySet="T_Purche_Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Purche_Products_T_Serial_Numbers" Association="Self.FK_T_Purche_Products_T_Serial_Numbers">
+            <End Role="T_Serial_Numbers" EntitySet="T_Serial_Numbers" />
+            <End Role="T_Purche_Products" EntitySet="T_Purche_Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Purche_Products_T_СompletedPurchasesList" Association="Self.FK_T_Purche_Products_T_СompletedPurchasesList">
+            <End Role="T_СompletedPurchasesList" EntitySet="T_СompletedPurchasesList" />
+            <End Role="T_Purche_Products" EntitySet="T_Purche_Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Receipt_Products_T_ProductList" Association="Self.FK_T_Receipt_Products_T_ProductList">
+            <End Role="T_ProductList" EntitySet="T_ProductList" />
+            <End Role="T_Receipt_Products" EntitySet="T_Receipt_Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Receipt_Products_T_Receipts_Of_Goods_And_Services" Association="Self.FK_T_Receipt_Products_T_Receipts_Of_Goods_And_Services">
+            <End Role="T_Receipts_Of_Goods_And_Services" EntitySet="T_Receipts_Of_Goods_And_Services" />
+            <End Role="T_Receipt_Products" EntitySet="T_Receipt_Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Receipts_Of_Goods_And_Services_T_StaffList" Association="Self.FK_T_Receipts_Of_Goods_And_Services_T_StaffList">
+            <End Role="T_StaffList" EntitySet="T_StaffList" />
+            <End Role="T_Receipts_Of_Goods_And_Services" EntitySet="T_Receipts_Of_Goods_And_Services" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Receipts_Of_Goods_And_Services_T_Suppliers" Association="Self.FK_T_Receipts_Of_Goods_And_Services_T_Suppliers">
+            <End Role="T_Suppliers" EntitySet="T_Suppliers" />
+            <End Role="T_Receipts_Of_Goods_And_Services" EntitySet="T_Receipts_Of_Goods_And_Services" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_RepairProducts_T_ProductList" Association="Self.FK_T_RepairProducts_T_ProductList">
+            <End Role="T_ProductList" EntitySet="T_ProductList" />
+            <End Role="T_RepairProducts" EntitySet="T_RepairProducts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_RepairProducts_T_Repairs" Association="Self.FK_T_RepairProducts_T_Repairs">
+            <End Role="T_Repairs" EntitySet="T_Repairs" />
+            <End Role="T_RepairProducts" EntitySet="T_RepairProducts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_RepairProducts_T_Serial_Numbers" Association="Self.FK_T_RepairProducts_T_Serial_Numbers">
+            <End Role="T_Serial_Numbers" EntitySet="T_Serial_Numbers" />
+            <End Role="T_RepairProducts" EntitySet="T_RepairProducts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Sale_Of_Goods_And_Services_Products_T_ProductList" Association="Self.FK_T_Sale_Of_Goods_And_Services_Products_T_ProductList">
+            <End Role="T_ProductList" EntitySet="T_ProductList" />
+            <End Role="T_Sale_Of_Goods_And_Services_Products" EntitySet="T_Sale_Of_Goods_And_Services_Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Sale_Of_Goods_And_Services_Products_T_Sale_Of_Goods_And_Services" Association="Self.FK_T_Sale_Of_Goods_And_Services_Products_T_Sale_Of_Goods_And_Services">
+            <End Role="T_Sale_Of_Goods_And_Services" EntitySet="T_Sale_Of_Goods_And_Services" />
+            <End Role="T_Sale_Of_Goods_And_Services_Products" EntitySet="T_Sale_Of_Goods_And_Services_Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Sale_Of_Goods_And_Services_T_Customer_Orders" Association="Self.FK_T_Sale_Of_Goods_And_Services_T_Customer_Orders">
+            <End Role="T_Customer_Orders" EntitySet="T_Customer_Orders" />
+            <End Role="T_Sale_Of_Goods_And_Services" EntitySet="T_Sale_Of_Goods_And_Services" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Sale_Of_Goods_And_Services_T_Customers" Association="Self.FK_T_Sale_Of_Goods_And_Services_T_Customers">
+            <End Role="T_Customers" EntitySet="T_Customers" />
+            <End Role="T_Sale_Of_Goods_And_Services" EntitySet="T_Sale_Of_Goods_And_Services" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Sale_Of_Goods_And_Services_T_StaffList" Association="Self.FK_T_Sale_Of_Goods_And_Services_T_StaffList">
+            <End Role="T_StaffList" EntitySet="T_StaffList" />
+            <End Role="T_Sale_Of_Goods_And_Services" EntitySet="T_Sale_Of_Goods_And_Services" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Sessions_T_LoginData" Association="Self.FK_T_Sessions_T_LoginData">
+            <End Role="T_LoginData" EntitySet="T_LoginData" />
+            <End Role="T_Sessions" EntitySet="T_Sessions" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Sessions_T_SessionStatus" Association="Self.FK_T_Sessions_T_SessionStatus">
+            <End Role="T_SessionStatus" EntitySet="T_SessionStatus" />
+            <End Role="T_Sessions" EntitySet="T_Sessions" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_StaffList_T_StaffPosition" Association="Self.FK_T_StaffList_T_StaffPosition">
+            <End Role="T_StaffPosition" EntitySet="T_StaffPosition" />
+            <End Role="T_StaffList" EntitySet="T_StaffList" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Suppliers_T_Bank" Association="Self.FK_T_Suppliers_T_Bank">
+            <End Role="T_Bank" EntitySet="T_Bank" />
+            <End Role="T_Suppliers" EntitySet="T_Suppliers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_СompletedPurchasesList_T_PurcheStatus" Association="Self.FK_T_СompletedPurchasesList_T_PurcheStatus">
+            <End Role="T_PurcheStatus" EntitySet="T_PurcheStatus" />
+            <End Role="T_СompletedPurchasesList" EntitySet="T_СompletedPurchasesList" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="intModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Payment_Invoice_Status">
+          <Key>
+            <PropertyRef Name="PK_Status_ID" />
+          </Key>
+          <Property Name="PK_Status_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="T_Payment_Invoices" Relationship="Self.FK_T_Payment_Invoices_Payment_Invoice_Status" FromRole="Payment_Invoice_Status" ToRole="T_Payment_Invoices" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="T_AccesRights">
+          <Key>
+            <PropertyRef Name="PK_Access_Rights_ID" />
+          </Key>
+          <Property Name="PK_Access_Rights_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="T_LoginData" Relationship="Self.FK_T_LoginData_T_AccesRights" FromRole="T_AccesRights" ToRole="T_LoginData" />
+        </EntityType>
+        <EntityType Name="T_Bank">
+          <Key>
+            <PropertyRef Name="BIK" />
+          </Key>
+          <Property Name="BIK" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Correspondent_Account" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Bank_Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Name_For_Print" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="T_Customers" Relationship="Self.FK_T_Customers_T_Bank" FromRole="T_Bank" ToRole="T_Customers" />
+          <NavigationProperty Name="T_Suppliers" Relationship="Self.FK_T_Suppliers_T_Bank" FromRole="T_Bank" ToRole="T_Suppliers" />
+        </EntityType>
+        <EntityType Name="T_Categories">
+          <Key>
+            <PropertyRef Name="Category_ID" />
+          </Key>
+          <Property Name="Category_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Category_Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="T_ProductList" Relationship="Self.FK_T_ProductList_T_Categories" FromRole="T_Categories" ToRole="T_ProductList" />
+        </EntityType>
+        <EntityType Name="T_Consumption_Products">
+          <Key>
+            <PropertyRef Name="PK_Record_ID" />
+          </Key>
+          <Property Name="PK_Record_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FK_Product_ID" Type="Int32" Nullable="false" />
+          <Property Name="Quantity" Type="Int32" Nullable="false" />
+          <Property Name="FK_Consumption_ID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="T_Internal_Сonsumption" Relationship="Self.FK_T_Consumption_Products_T_Internal_Сonsumption" FromRole="T_Consumption_Products" ToRole="T_Internal_Сonsumption" />
+          <NavigationProperty Name="T_ProductList" Relationship="Self.FK_T_Consumption_Products_T_ProductList" FromRole="T_Consumption_Products" ToRole="T_ProductList" />
+        </EntityType>
+        <EntityType Name="T_Customer_Order_Products">
+          <Key>
+            <PropertyRef Name="Entry_Number" />
+          </Key>
+          <Property Name="Entry_Number" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FK_Product" Type="Int32" Nullable="false" />
+          <Property Name="FK_Customer_Order" Type="Int32" Nullable="false" />
+          <Property Name="Quantity" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="T_Customer_Orders" Relationship="Self.FK_T_Customer_Order_Products_T_Customer_Orders" FromRole="T_Customer_Order_Products" ToRole="T_Customer_Orders" />
+          <NavigationProperty Name="T_ProductList" Relationship="Self.FK_T_Customer_Order_Products_T_ProductList" FromRole="T_Customer_Order_Products" ToRole="T_ProductList" />
+        </EntityType>
+        <EntityType Name="T_Customer_Orders">
+          <Key>
+            <PropertyRef Name="PK_Order_ID" />
+          </Key>
+          <Property Name="PK_Order_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FK_Customer" Type="Int32" Nullable="false" />
+          <Property Name="Date" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Price" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="Comment" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="FK_Manager" Type="Int32" Nullable="false" />
+          <Property Name="Document_Number" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="T_Customer_Order_Products" Relationship="Self.FK_T_Customer_Order_Products_T_Customer_Orders" FromRole="T_Customer_Orders" ToRole="T_Customer_Order_Products" />
+          <NavigationProperty Name="T_Customers" Relationship="Self.FK_T_Customer_Orders_T_Customers" FromRole="T_Customer_Orders" ToRole="T_Customers" />
+          <NavigationProperty Name="T_StaffList" Relationship="Self.FK_T_Customer_Orders_T_StaffList" FromRole="T_Customer_Orders" ToRole="T_StaffList" />
+          <NavigationProperty Name="T_Sale_Of_Goods_And_Services" Relationship="Self.FK_T_Sale_Of_Goods_And_Services_T_Customer_Orders" FromRole="T_Customer_Orders" ToRole="T_Sale_Of_Goods_And_Services" />
+        </EntityType>
+        <EntityType Name="T_Customers">
+          <Key>
+            <PropertyRef Name="PK_Customer_ID" />
+          </Key>
+          <Property Name="PK_Customer_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Name_For_Print" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Organization" Type="Boolean" Nullable="false" />
+          <Property Name="INN" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="KPP" Type="String" MaxLength="9" FixedLength="false" Unicode="true" />
+          <Property Name="Аddress" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Phone_Number" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Mail_Addres" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Fax_Number" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Payment_Account" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="FK_BIK" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="OGRN" Type="String" MaxLength="13" FixedLength="true" Unicode="true" />
+          <Property Name="OKPO" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="OKVED" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="EMAIL" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="T_Bank" Relationship="Self.FK_T_Customers_T_Bank" FromRole="T_Customers" ToRole="T_Bank" />
+          <NavigationProperty Name="T_Customer_Orders" Relationship="Self.FK_T_Customer_Orders_T_Customers" FromRole="T_Customers" ToRole="T_Customer_Orders" />
+          <NavigationProperty Name="T_Repairs" Relationship="Self.FK_T_CustomerInquiries_T_Customers" FromRole="T_Customers" ToRole="T_Repairs" />
+          <NavigationProperty Name="T_Payment_Invoices" Relationship="Self.FK_T_Payment_Invoices_T_Customers" FromRole="T_Customers" ToRole="T_Payment_Invoices" />
+          <NavigationProperty Name="T_Sale_Of_Goods_And_Services" Relationship="Self.FK_T_Sale_Of_Goods_And_Services_T_Customers" FromRole="T_Customers" ToRole="T_Sale_Of_Goods_And_Services" />
+        </EntityType>
+        <EntityType Name="T_Internal_Сonsumption">
+          <Key>
+            <PropertyRef Name="PK_Consumption_ID" />
+          </Key>
+          <Property Name="PK_Consumption_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Date" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Reason" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="T_Consumption_Products" Relationship="Self.FK_T_Consumption_Products_T_Internal_Сonsumption" FromRole="T_Internal_Сonsumption" ToRole="T_Consumption_Products" />
+        </EntityType>
+        <EntityType Name="T_LoginData">
+          <Key>
+            <PropertyRef Name="PK_Account_ID" />
+          </Key>
+          <Property Name="PK_Account_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Login" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Pass_Hash" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Pass_Salt" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="FK_Access_Rights" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="T_AccesRights" Relationship="Self.FK_T_LoginData_T_AccesRights" FromRole="T_LoginData" ToRole="T_AccesRights" />
+          <NavigationProperty Name="T_Sessions" Relationship="Self.FK_T_Sessions_T_LoginData" FromRole="T_LoginData" ToRole="T_Sessions" />
+        </EntityType>
+        <EntityType Name="T_Order_Products">
+          <Key>
+            <PropertyRef Name="PK_Entry_Number" />
+          </Key>
+          <Property Name="PK_Entry_Number" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FK_Product_ID" Type="Int32" Nullable="false" />
+          <Property Name="Price_With_NDS" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="NDS_Percentage" Type="Int32" Nullable="false" />
+          <Property Name="NDS" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="Price_Without_NDS" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="FK_Order_ID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Quantity" Type="Double" />
+          <NavigationProperty Name="T_Orders_To_Suppliers" Relationship="Self.FK_T_Order_Products_T_Orders_To_Suppliers" FromRole="T_Order_Products" ToRole="T_Orders_To_Suppliers" />
+          <NavigationProperty Name="T_ProductList" Relationship="Self.FK_T_Order_Products_T_ProductList" FromRole="T_Order_Products" ToRole="T_ProductList" />
+        </EntityType>
+        <EntityType Name="T_Orders_To_Suppliers">
+          <Key>
+            <PropertyRef Name="PK_Order_ID" />
+          </Key>
+          <Property Name="PK_Order_ID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Order_Date" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Order_Price" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="FK_Supplier" Type="Int32" Nullable="false" />
+          <Property Name="Comment" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="FK_Manager" Type="Int32" Nullable="false" />
+          <Property Name="Document_Number" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="T_Order_Products" Relationship="Self.FK_T_Order_Products_T_Orders_To_Suppliers" FromRole="T_Orders_To_Suppliers" ToRole="T_Order_Products" />
+          <NavigationProperty Name="T_StaffList" Relationship="Self.FK_T_Orders_To_Suppliers_T_StaffList" FromRole="T_Orders_To_Suppliers" ToRole="T_StaffList" />
+          <NavigationProperty Name="T_Suppliers" Relationship="Self.FK_T_Orders_To_Suppliers_T_Suppliers" FromRole="T_Orders_To_Suppliers" ToRole="T_Suppliers" />
+        </EntityType>
+        <EntityType Name="T_Payment_Invoices">
+          <Key>
+            <PropertyRef Name="PK_Invoice_ID" />
+          </Key>
+          <Property Name="PK_Invoice_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FK_Customer" Type="Int32" Nullable="false" />
+          <Property Name="FK_Status" Type="Int32" Nullable="false" />
+          <Property Name="FK_T_Sale_Of_Goods_And_Services" Type="Int32" Nullable="false" />
+          <Property Name="Amount_To_Be_Paid" Type="Decimal" Precision="19" Scale="4" />
+          <NavigationProperty Name="Payment_Invoice_Status" Relationship="Self.FK_T_Payment_Invoices_Payment_Invoice_Status" FromRole="T_Payment_Invoices" ToRole="Payment_Invoice_Status" />
+          <NavigationProperty Name="T_Customers" Relationship="Self.FK_T_Payment_Invoices_T_Customers" FromRole="T_Payment_Invoices" ToRole="T_Customers" />
+          <NavigationProperty Name="T_Sale_Of_Goods_And_Services" Relationship="Self.FK_T_Payment_Invoices_T_Sale_Of_Goods_And_Services" FromRole="T_Payment_Invoices" ToRole="T_Sale_Of_Goods_And_Services" />
+        </EntityType>
+        <EntityType Name="T_Product_Serial_Numbers">
+          <Key>
+            <PropertyRef Name="PK_Record_ID" />
+          </Key>
+          <Property Name="PK_Record_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FK_SN" Type="Int32" Nullable="false" />
+          <Property Name="FK_Product" Type="Int32" Nullable="false" />
+          <Property Name="FK_SN_Status" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="T_ProductList" Relationship="Self.FK_T_Product_Serial_Numbers_T_ProductList" FromRole="T_Product_Serial_Numbers" ToRole="T_ProductList" />
+          <NavigationProperty Name="T_Serial_Numbers" Relationship="Self.FK_T_Product_Serial_Numbers_T_Serial_Numbers" FromRole="T_Product_Serial_Numbers" ToRole="T_Serial_Numbers" />
+          <NavigationProperty Name="T_SN_Status" Relationship="Self.FK_T_Product_Serial_Numbers_T_SN_Status" FromRole="T_Product_Serial_Numbers" ToRole="T_SN_Status" />
+        </EntityType>
+        <EntityType Name="T_ProductList">
+          <Key>
+            <PropertyRef Name="PK_Product_ID" />
+          </Key>
+          <Property Name="PK_Product_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Product_Name" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Price" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="Quantity_In_Stock" Type="Double" />
+          <Property Name="Warranty_Period" Type="Double" />
+          <Property Name="For_Repairs" Type="Boolean" Nullable="false" />
+          <Property Name="Name_For_Print" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="FK_Category" Type="Int32" />
+          <Property Name="Barcode" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="T_Categories" Relationship="Self.FK_T_ProductList_T_Categories" FromRole="T_ProductList" ToRole="T_Categories" />
+          <NavigationProperty Name="T_Consumption_Products" Relationship="Self.FK_T_Consumption_Products_T_ProductList" FromRole="T_ProductList" ToRole="T_Consumption_Products" />
+          <NavigationProperty Name="T_Customer_Order_Products" Relationship="Self.FK_T_Customer_Order_Products_T_ProductList" FromRole="T_ProductList" ToRole="T_Customer_Order_Products" />
+          <NavigationProperty Name="T_Order_Products" Relationship="Self.FK_T_Order_Products_T_ProductList" FromRole="T_ProductList" ToRole="T_Order_Products" />
+          <NavigationProperty Name="T_Product_Serial_Numbers" Relationship="Self.FK_T_Product_Serial_Numbers_T_ProductList" FromRole="T_ProductList" ToRole="T_Product_Serial_Numbers" />
+          <NavigationProperty Name="T_Repairs" Relationship="Self.FK_T_CustomerInquiries_T_ProductList" FromRole="T_ProductList" ToRole="T_Repairs" />
+          <NavigationProperty Name="T_Purche_Products" Relationship="Self.FK_T_Purche_Products_T_ProductList" FromRole="T_ProductList" ToRole="T_Purche_Products" />
+          <NavigationProperty Name="T_Receipt_Products" Relationship="Self.FK_T_Receipt_Products_T_ProductList" FromRole="T_ProductList" ToRole="T_Receipt_Products" />
+          <NavigationProperty Name="T_RepairProducts" Relationship="Self.FK_T_RepairProducts_T_ProductList" FromRole="T_ProductList" ToRole="T_RepairProducts" />
+          <NavigationProperty Name="T_Sale_Of_Goods_And_Services_Products" Relationship="Self.FK_T_Sale_Of_Goods_And_Services_Products_T_ProductList" FromRole="T_ProductList" ToRole="T_Sale_Of_Goods_And_Services_Products" />
+        </EntityType>
+        <EntityType Name="T_Purche_Products">
+          <Key>
+            <PropertyRef Name="PK_Record_ID" />
+          </Key>
+          <Property Name="PK_Record_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FK_Purche_Product" Type="Int32" Nullable="false" />
+          <Property Name="FK_Purche" Type="Int32" Nullable="false" />
+          <Property Name="FK_SN" Type="Int32" />
+          <Property Name="Quantity" Type="Double" />
+          <NavigationProperty Name="T_ProductList" Relationship="Self.FK_T_Purche_Products_T_ProductList" FromRole="T_Purche_Products" ToRole="T_ProductList" />
+          <NavigationProperty Name="T_Serial_Numbers" Relationship="Self.FK_T_Purche_Products_T_Serial_Numbers" FromRole="T_Purche_Products" ToRole="T_Serial_Numbers" />
+          <NavigationProperty Name="T_СompletedPurchasesList" Relationship="Self.FK_T_Purche_Products_T_СompletedPurchasesList" FromRole="T_Purche_Products" ToRole="T_СompletedPurchasesList" />
+        </EntityType>
+        <EntityType Name="T_PurcheStatus">
+          <Key>
+            <PropertyRef Name="PK_Status_ID" />
+          </Key>
+          <Property Name="PK_Status_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Status_Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="T_СompletedPurchasesList" Relationship="Self.FK_T_СompletedPurchasesList_T_PurcheStatus" FromRole="T_PurcheStatus" ToRole="T_СompletedPurchasesList" />
+        </EntityType>
+        <EntityType Name="T_Receipt_Products">
+          <Key>
+            <PropertyRef Name="PK_Entry_Number" />
+          </Key>
+          <Property Name="PK_Entry_Number" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FK_Product_ID" Type="Int32" Nullable="false" />
+          <Property Name="Price_With_NDS" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="Country_Of_Origin" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="GTD" Type="String" MaxLength="23" FixedLength="false" Unicode="true" />
+          <Property Name="NDS_Percentage" Type="Int32" />
+          <Property Name="NDS" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="Price_Without_NDS" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="FK_Receipt_ID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Quantity" Type="Double" />
+          <NavigationProperty Name="T_ProductList" Relationship="Self.FK_T_Receipt_Products_T_ProductList" FromRole="T_Receipt_Products" ToRole="T_ProductList" />
+          <NavigationProperty Name="T_Receipts_Of_Goods_And_Services" Relationship="Self.FK_T_Receipt_Products_T_Receipts_Of_Goods_And_Services" FromRole="T_Receipt_Products" ToRole="T_Receipts_Of_Goods_And_Services" />
+        </EntityType>
+        <EntityType Name="T_Receipts_Of_Goods_And_Services">
+          <Key>
+            <PropertyRef Name="PK_Receipt_ID" />
+          </Key>
+          <Property Name="PK_Receipt_ID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Receipt_Date" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Receipt_Price" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="FK_Supplier" Type="Int32" Nullable="false" />
+          <Property Name="Comment" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="FK_Order_ID" Type="String" MaxLength="10" FixedLength="true" Unicode="true" Nullable="false" />
+          <Property Name="FK_Manager" Type="Int32" Nullable="false" />
+          <Property Name="Document_Number" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="T_Receipt_Products" Relationship="Self.FK_T_Receipt_Products_T_Receipts_Of_Goods_And_Services" FromRole="T_Receipts_Of_Goods_And_Services" ToRole="T_Receipt_Products" />
+          <NavigationProperty Name="T_StaffList" Relationship="Self.FK_T_Receipts_Of_Goods_And_Services_T_StaffList" FromRole="T_Receipts_Of_Goods_And_Services" ToRole="T_StaffList" />
+          <NavigationProperty Name="T_Suppliers" Relationship="Self.FK_T_Receipts_Of_Goods_And_Services_T_Suppliers" FromRole="T_Receipts_Of_Goods_And_Services" ToRole="T_Suppliers" />
+        </EntityType>
+        <EntityType Name="T_RepairProducts">
+          <Key>
+            <PropertyRef Name="PK_Record_ID" />
+          </Key>
+          <Property Name="PK_Record_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FK_Repair_ID" Type="Int32" Nullable="false" />
+          <Property Name="FK_Product_ID" Type="Int32" Nullable="false" />
+          <Property Name="Quantity" Type="Int32" Nullable="false" />
+          <Property Name="FK_SN" Type="Int32" />
+          <NavigationProperty Name="T_ProductList" Relationship="Self.FK_T_RepairProducts_T_ProductList" FromRole="T_RepairProducts" ToRole="T_ProductList" />
+          <NavigationProperty Name="T_Repairs" Relationship="Self.FK_T_RepairProducts_T_Repairs" FromRole="T_RepairProducts" ToRole="T_Repairs" />
+          <NavigationProperty Name="T_Serial_Numbers" Relationship="Self.FK_T_RepairProducts_T_Serial_Numbers" FromRole="T_RepairProducts" ToRole="T_Serial_Numbers" />
+        </EntityType>
+        <EntityType Name="T_Repairs">
+          <Key>
+            <PropertyRef Name="PK_Request_Number" />
+          </Key>
+          <Property Name="PK_Request_Number" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FK_Customer" Type="Int32" Nullable="false" />
+          <Property Name="FK_Responsible_Staff" Type="Int32" Nullable="false" />
+          <Property Name="FK_Request_Product" Type="Int32" Nullable="false" />
+          <Property Name="Request_Reason" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="FK_Manager" Type="Int32" Nullable="false" />
+          <Property Name="FK_Status" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="T_Customers" Relationship="Self.FK_T_CustomerInquiries_T_Customers" FromRole="T_Repairs" ToRole="T_Customers" />
+          <NavigationProperty Name="T_ProductList" Relationship="Self.FK_T_CustomerInquiries_T_ProductList" FromRole="T_Repairs" ToRole="T_ProductList" />
+          <NavigationProperty Name="T_RepairProducts" Relationship="Self.FK_T_RepairProducts_T_Repairs" FromRole="T_Repairs" ToRole="T_RepairProducts" />
+          <NavigationProperty Name="T_RepairStatus" Relationship="Self.FK_T_CustomerInquiries_T_RepairStatus" FromRole="T_Repairs" ToRole="T_RepairStatus" />
+          <NavigationProperty Name="T_StaffList" Relationship="Self.FK_T_CustomerInquiries_T_StaffList" FromRole="T_Repairs" ToRole="T_StaffList" />
+          <NavigationProperty Name="T_StaffList1" Relationship="Self.FK_T_CustomerInquiries_T_StaffList1" FromRole="T_Repairs" ToRole="T_StaffList" />
+        </EntityType>
+        <EntityType Name="T_RepairStatus">
+          <Key>
+            <PropertyRef Name="PK_Status_ID" />
+          </Key>
+          <Property Name="PK_Status_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Status_Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="T_Repairs" Relationship="Self.FK_T_CustomerInquiries_T_RepairStatus" FromRole="T_RepairStatus" ToRole="T_Repairs" />
+        </EntityType>
+        <EntityType Name="T_Sale_Of_Goods_And_Services">
+          <Key>
+            <PropertyRef Name="PK_Sale_ID" />
+          </Key>
+          <Property Name="PK_Sale_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FK_Customer" Type="Int32" Nullable="false" />
+          <Property Name="Date" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Price" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="Comment" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="FK_Manager" Type="Int32" Nullable="false" />
+          <Property Name="Document_Number" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="FK_Customer_Order" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="T_Customer_Orders" Relationship="Self.FK_T_Sale_Of_Goods_And_Services_T_Customer_Orders" FromRole="T_Sale_Of_Goods_And_Services" ToRole="T_Customer_Orders" />
+          <NavigationProperty Name="T_Customers" Relationship="Self.FK_T_Sale_Of_Goods_And_Services_T_Customers" FromRole="T_Sale_Of_Goods_And_Services" ToRole="T_Customers" />
+          <NavigationProperty Name="T_Payment_Invoices" Relationship="Self.FK_T_Payment_Invoices_T_Sale_Of_Goods_And_Services" FromRole="T_Sale_Of_Goods_And_Services" ToRole="T_Payment_Invoices" />
+          <NavigationProperty Name="T_Sale_Of_Goods_And_Services_Products" Relationship="Self.FK_T_Sale_Of_Goods_And_Services_Products_T_Sale_Of_Goods_And_Services" FromRole="T_Sale_Of_Goods_And_Services" ToRole="T_Sale_Of_Goods_And_Services_Products" />
+          <NavigationProperty Name="T_StaffList" Relationship="Self.FK_T_Sale_Of_Goods_And_Services_T_StaffList" FromRole="T_Sale_Of_Goods_And_Services" ToRole="T_StaffList" />
+        </EntityType>
+        <EntityType Name="T_Sale_Of_Goods_And_Services_Products">
+          <Key>
+            <PropertyRef Name="Entry_Number" />
+          </Key>
+          <Property Name="Entry_Number" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FK_Product" Type="Int32" Nullable="false" />
+          <Property Name="FK_T_Sale_Of_Goods_And_Services" Type="Int32" Nullable="false" />
+          <Property Name="Quantity" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="T_ProductList" Relationship="Self.FK_T_Sale_Of_Goods_And_Services_Products_T_ProductList" FromRole="T_Sale_Of_Goods_And_Services_Products" ToRole="T_ProductList" />
+          <NavigationProperty Name="T_Sale_Of_Goods_And_Services" Relationship="Self.FK_T_Sale_Of_Goods_And_Services_Products_T_Sale_Of_Goods_And_Services" FromRole="T_Sale_Of_Goods_And_Services_Products" ToRole="T_Sale_Of_Goods_And_Services" />
+        </EntityType>
+        <EntityType Name="T_Serial_Numbers">
+          <Key>
+            <PropertyRef Name="PK_SN_ID" />
+          </Key>
+          <Property Name="PK_SN_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Serial_Numner" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="T_Product_Serial_Numbers" Relationship="Self.FK_T_Product_Serial_Numbers_T_Serial_Numbers" FromRole="T_Serial_Numbers" ToRole="T_Product_Serial_Numbers" />
+          <NavigationProperty Name="T_Purche_Products" Relationship="Self.FK_T_Purche_Products_T_Serial_Numbers" FromRole="T_Serial_Numbers" ToRole="T_Purche_Products" />
+          <NavigationProperty Name="T_RepairProducts" Relationship="Self.FK_T_RepairProducts_T_Serial_Numbers" FromRole="T_Serial_Numbers" ToRole="T_RepairProducts" />
+        </EntityType>
+        <EntityType Name="T_Sessions">
+          <Key>
+            <PropertyRef Name="PK_Session_ID" />
+          </Key>
+          <Property Name="PK_Session_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FK_Account" Type="Int32" Nullable="false" />
+          <Property Name="FK_Status" Type="Int32" Nullable="false" />
+          <Property Name="Date" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="T_LoginData" Relationship="Self.FK_T_Sessions_T_LoginData" FromRole="T_Sessions" ToRole="T_LoginData" />
+          <NavigationProperty Name="T_SessionStatus" Relationship="Self.FK_T_Sessions_T_SessionStatus" FromRole="T_Sessions" ToRole="T_SessionStatus" />
+        </EntityType>
+        <EntityType Name="T_SessionStatus">
+          <Key>
+            <PropertyRef Name="PK_Status_ID" />
+          </Key>
+          <Property Name="PK_Status_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="T_Sessions" Relationship="Self.FK_T_Sessions_T_SessionStatus" FromRole="T_SessionStatus" ToRole="T_Sessions" />
+        </EntityType>
+        <EntityType Name="T_SN_Status">
+          <Key>
+            <PropertyRef Name="PK_Status_ID" />
+          </Key>
+          <Property Name="PK_Status_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="T_Product_Serial_Numbers" Relationship="Self.FK_T_Product_Serial_Numbers_T_SN_Status" FromRole="T_SN_Status" ToRole="T_Product_Serial_Numbers" />
+        </EntityType>
+        <EntityType Name="T_StaffList">
+          <Key>
+            <PropertyRef Name="PK_Staff_ID" />
+          </Key>
+          <Property Name="PK_Staff_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Staff_Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="FK_Staff_Position" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="T_Customer_Orders" Relationship="Self.FK_T_Customer_Orders_T_StaffList" FromRole="T_StaffList" ToRole="T_Customer_Orders" />
+          <NavigationProperty Name="T_Orders_To_Suppliers" Relationship="Self.FK_T_Orders_To_Suppliers_T_StaffList" FromRole="T_StaffList" ToRole="T_Orders_To_Suppliers" />
+          <NavigationProperty Name="T_Receipts_Of_Goods_And_Services" Relationship="Self.FK_T_Receipts_Of_Goods_And_Services_T_StaffList" FromRole="T_StaffList" ToRole="T_Receipts_Of_Goods_And_Services" />
+          <NavigationProperty Name="T_Repairs" Relationship="Self.FK_T_CustomerInquiries_T_StaffList" FromRole="T_StaffList" ToRole="T_Repairs" />
+          <NavigationProperty Name="T_Repairs1" Relationship="Self.FK_T_CustomerInquiries_T_StaffList1" FromRole="T_StaffList" ToRole="T_Repairs" />
+          <NavigationProperty Name="T_Sale_Of_Goods_And_Services" Relationship="Self.FK_T_Sale_Of_Goods_And_Services_T_StaffList" FromRole="T_StaffList" ToRole="T_Sale_Of_Goods_And_Services" />
+          <NavigationProperty Name="T_StaffPosition" Relationship="Self.FK_T_StaffList_T_StaffPosition" FromRole="T_StaffList" ToRole="T_StaffPosition" />
+        </EntityType>
+        <EntityType Name="T_StaffPosition">
+          <Key>
+            <PropertyRef Name="PK_Position_ID" />
+          </Key>
+          <Property Name="PK_Position_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Position_Name" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="T_StaffList" Relationship="Self.FK_T_StaffList_T_StaffPosition" FromRole="T_StaffPosition" ToRole="T_StaffList" />
+        </EntityType>
+        <EntityType Name="T_Suppliers">
+          <Key>
+            <PropertyRef Name="PK_Supplifer_ID" />
+          </Key>
+          <Property Name="PK_Supplifer_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Name_For_Print" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="INN" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="KPP" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Payment_Account" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="FK_BIK" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="T_Bank" Relationship="Self.FK_T_Suppliers_T_Bank" FromRole="T_Suppliers" ToRole="T_Bank" />
+          <NavigationProperty Name="T_Orders_To_Suppliers" Relationship="Self.FK_T_Orders_To_Suppliers_T_Suppliers" FromRole="T_Suppliers" ToRole="T_Orders_To_Suppliers" />
+          <NavigationProperty Name="T_Receipts_Of_Goods_And_Services" Relationship="Self.FK_T_Receipts_Of_Goods_And_Services_T_Suppliers" FromRole="T_Suppliers" ToRole="T_Receipts_Of_Goods_And_Services" />
+        </EntityType>
+        <EntityType Name="T_СompletedPurchasesList">
+          <Key>
+            <PropertyRef Name="PK_Purchase_ID" />
+          </Key>
+          <Property Name="PK_Purchase_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Extended_Warranty" Type="Boolean" Nullable="false" />
+          <Property Name="Date_Of_Purchase" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="FK_Rurche_Status" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="T_Purche_Products" Relationship="Self.FK_T_Purche_Products_T_СompletedPurchasesList" FromRole="T_СompletedPurchasesList" ToRole="T_Purche_Products" />
+          <NavigationProperty Name="T_PurcheStatus" Relationship="Self.FK_T_СompletedPurchasesList_T_PurcheStatus" FromRole="T_СompletedPurchasesList" ToRole="T_PurcheStatus" />
+        </EntityType>
+        <Association Name="FK_T_Payment_Invoices_Payment_Invoice_Status">
+          <End Role="Payment_Invoice_Status" Type="Self.Payment_Invoice_Status" Multiplicity="1" />
+          <End Role="T_Payment_Invoices" Type="Self.T_Payment_Invoices" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Payment_Invoice_Status">
+              <PropertyRef Name="PK_Status_ID" />
+            </Principal>
+            <Dependent Role="T_Payment_Invoices">
+              <PropertyRef Name="FK_Status" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_LoginData_T_AccesRights">
+          <End Role="T_AccesRights" Type="Self.T_AccesRights" Multiplicity="1" />
+          <End Role="T_LoginData" Type="Self.T_LoginData" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_AccesRights">
+              <PropertyRef Name="PK_Access_Rights_ID" />
+            </Principal>
+            <Dependent Role="T_LoginData">
+              <PropertyRef Name="FK_Access_Rights" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Customers_T_Bank">
+          <End Role="T_Bank" Type="Self.T_Bank" Multiplicity="0..1" />
+          <End Role="T_Customers" Type="Self.T_Customers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_Bank">
+              <PropertyRef Name="BIK" />
+            </Principal>
+            <Dependent Role="T_Customers">
+              <PropertyRef Name="FK_BIK" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Suppliers_T_Bank">
+          <End Role="T_Bank" Type="Self.T_Bank" Multiplicity="0..1" />
+          <End Role="T_Suppliers" Type="Self.T_Suppliers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_Bank">
+              <PropertyRef Name="BIK" />
+            </Principal>
+            <Dependent Role="T_Suppliers">
+              <PropertyRef Name="FK_BIK" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_ProductList_T_Categories">
+          <End Role="T_Categories" Type="Self.T_Categories" Multiplicity="0..1" />
+          <End Role="T_ProductList" Type="Self.T_ProductList" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_Categories">
+              <PropertyRef Name="Category_ID" />
+            </Principal>
+            <Dependent Role="T_ProductList">
+              <PropertyRef Name="FK_Category" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Consumption_Products_T_Internal_Сonsumption">
+          <End Role="T_Internal_Сonsumption" Type="Self.T_Internal_Сonsumption" Multiplicity="1" />
+          <End Role="T_Consumption_Products" Type="Self.T_Consumption_Products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_Internal_Сonsumption">
+              <PropertyRef Name="PK_Consumption_ID" />
+            </Principal>
+            <Dependent Role="T_Consumption_Products">
+              <PropertyRef Name="FK_Consumption_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Consumption_Products_T_ProductList">
+          <End Role="T_ProductList" Type="Self.T_ProductList" Multiplicity="1" />
+          <End Role="T_Consumption_Products" Type="Self.T_Consumption_Products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_ProductList">
+              <PropertyRef Name="PK_Product_ID" />
+            </Principal>
+            <Dependent Role="T_Consumption_Products">
+              <PropertyRef Name="FK_Product_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Customer_Order_Products_T_Customer_Orders">
+          <End Role="T_Customer_Orders" Type="Self.T_Customer_Orders" Multiplicity="1" />
+          <End Role="T_Customer_Order_Products" Type="Self.T_Customer_Order_Products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_Customer_Orders">
+              <PropertyRef Name="PK_Order_ID" />
+            </Principal>
+            <Dependent Role="T_Customer_Order_Products">
+              <PropertyRef Name="FK_Customer_Order" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Customer_Order_Products_T_ProductList">
+          <End Role="T_ProductList" Type="Self.T_ProductList" Multiplicity="1" />
+          <End Role="T_Customer_Order_Products" Type="Self.T_Customer_Order_Products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_ProductList">
+              <PropertyRef Name="PK_Product_ID" />
+            </Principal>
+            <Dependent Role="T_Customer_Order_Products">
+              <PropertyRef Name="FK_Product" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Customer_Orders_T_Customers">
+          <End Role="T_Customers" Type="Self.T_Customers" Multiplicity="1" />
+          <End Role="T_Customer_Orders" Type="Self.T_Customer_Orders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_Customers">
+              <PropertyRef Name="PK_Customer_ID" />
+            </Principal>
+            <Dependent Role="T_Customer_Orders">
+              <PropertyRef Name="FK_Customer" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Customer_Orders_T_StaffList">
+          <End Role="T_StaffList" Type="Self.T_StaffList" Multiplicity="1" />
+          <End Role="T_Customer_Orders" Type="Self.T_Customer_Orders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_StaffList">
+              <PropertyRef Name="PK_Staff_ID" />
+            </Principal>
+            <Dependent Role="T_Customer_Orders">
+              <PropertyRef Name="FK_Manager" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Sale_Of_Goods_And_Services_T_Customer_Orders">
+          <End Role="T_Customer_Orders" Type="Self.T_Customer_Orders" Multiplicity="1" />
+          <End Role="T_Sale_Of_Goods_And_Services" Type="Self.T_Sale_Of_Goods_And_Services" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_Customer_Orders">
+              <PropertyRef Name="PK_Order_ID" />
+            </Principal>
+            <Dependent Role="T_Sale_Of_Goods_And_Services">
+              <PropertyRef Name="FK_Customer_Order" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_CustomerInquiries_T_Customers">
+          <End Role="T_Customers" Type="Self.T_Customers" Multiplicity="1" />
+          <End Role="T_Repairs" Type="Self.T_Repairs" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_Customers">
+              <PropertyRef Name="PK_Customer_ID" />
+            </Principal>
+            <Dependent Role="T_Repairs">
+              <PropertyRef Name="FK_Customer" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Payment_Invoices_T_Customers">
+          <End Role="T_Customers" Type="Self.T_Customers" Multiplicity="1" />
+          <End Role="T_Payment_Invoices" Type="Self.T_Payment_Invoices" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_Customers">
+              <PropertyRef Name="PK_Customer_ID" />
+            </Principal>
+            <Dependent Role="T_Payment_Invoices">
+              <PropertyRef Name="FK_Customer" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Sale_Of_Goods_And_Services_T_Customers">
+          <End Role="T_Customers" Type="Self.T_Customers" Multiplicity="1" />
+          <End Role="T_Sale_Of_Goods_And_Services" Type="Self.T_Sale_Of_Goods_And_Services" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_Customers">
+              <PropertyRef Name="PK_Customer_ID" />
+            </Principal>
+            <Dependent Role="T_Sale_Of_Goods_And_Services">
+              <PropertyRef Name="FK_Customer" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Sessions_T_LoginData">
+          <End Role="T_LoginData" Type="Self.T_LoginData" Multiplicity="1" />
+          <End Role="T_Sessions" Type="Self.T_Sessions" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_LoginData">
+              <PropertyRef Name="PK_Account_ID" />
+            </Principal>
+            <Dependent Role="T_Sessions">
+              <PropertyRef Name="FK_Account" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Order_Products_T_Orders_To_Suppliers">
+          <End Role="T_Orders_To_Suppliers" Type="Self.T_Orders_To_Suppliers" Multiplicity="1" />
+          <End Role="T_Order_Products" Type="Self.T_Order_Products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_Orders_To_Suppliers">
+              <PropertyRef Name="PK_Order_ID" />
+            </Principal>
+            <Dependent Role="T_Order_Products">
+              <PropertyRef Name="FK_Order_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Order_Products_T_ProductList">
+          <End Role="T_ProductList" Type="Self.T_ProductList" Multiplicity="1" />
+          <End Role="T_Order_Products" Type="Self.T_Order_Products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_ProductList">
+              <PropertyRef Name="PK_Product_ID" />
+            </Principal>
+            <Dependent Role="T_Order_Products">
+              <PropertyRef Name="FK_Product_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Orders_To_Suppliers_T_StaffList">
+          <End Role="T_StaffList" Type="Self.T_StaffList" Multiplicity="1" />
+          <End Role="T_Orders_To_Suppliers" Type="Self.T_Orders_To_Suppliers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_StaffList">
+              <PropertyRef Name="PK_Staff_ID" />
+            </Principal>
+            <Dependent Role="T_Orders_To_Suppliers">
+              <PropertyRef Name="FK_Manager" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Orders_To_Suppliers_T_Suppliers">
+          <End Role="T_Suppliers" Type="Self.T_Suppliers" Multiplicity="1" />
+          <End Role="T_Orders_To_Suppliers" Type="Self.T_Orders_To_Suppliers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_Suppliers">
+              <PropertyRef Name="PK_Supplifer_ID" />
+            </Principal>
+            <Dependent Role="T_Orders_To_Suppliers">
+              <PropertyRef Name="FK_Supplier" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Payment_Invoices_T_Sale_Of_Goods_And_Services">
+          <End Role="T_Sale_Of_Goods_And_Services" Type="Self.T_Sale_Of_Goods_And_Services" Multiplicity="1" />
+          <End Role="T_Payment_Invoices" Type="Self.T_Payment_Invoices" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_Sale_Of_Goods_And_Services">
+              <PropertyRef Name="PK_Sale_ID" />
+            </Principal>
+            <Dependent Role="T_Payment_Invoices">
+              <PropertyRef Name="FK_T_Sale_Of_Goods_And_Services" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Product_Serial_Numbers_T_ProductList">
+          <End Role="T_ProductList" Type="Self.T_ProductList" Multiplicity="1" />
+          <End Role="T_Product_Serial_Numbers" Type="Self.T_Product_Serial_Numbers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_ProductList">
+              <PropertyRef Name="PK_Product_ID" />
+            </Principal>
+            <Dependent Role="T_Product_Serial_Numbers">
+              <PropertyRef Name="FK_Product" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Product_Serial_Numbers_T_Serial_Numbers">
+          <End Role="T_Serial_Numbers" Type="Self.T_Serial_Numbers" Multiplicity="1" />
+          <End Role="T_Product_Serial_Numbers" Type="Self.T_Product_Serial_Numbers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_Serial_Numbers">
+              <PropertyRef Name="PK_SN_ID" />
+            </Principal>
+            <Dependent Role="T_Product_Serial_Numbers">
+              <PropertyRef Name="FK_SN" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Product_Serial_Numbers_T_SN_Status">
+          <End Role="T_SN_Status" Type="Self.T_SN_Status" Multiplicity="1" />
+          <End Role="T_Product_Serial_Numbers" Type="Self.T_Product_Serial_Numbers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_SN_Status">
+              <PropertyRef Name="PK_Status_ID" />
+            </Principal>
+            <Dependent Role="T_Product_Serial_Numbers">
+              <PropertyRef Name="FK_SN_Status" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_CustomerInquiries_T_ProductList">
+          <End Role="T_ProductList" Type="Self.T_ProductList" Multiplicity="1" />
+          <End Role="T_Repairs" Type="Self.T_Repairs" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_ProductList">
+              <PropertyRef Name="PK_Product_ID" />
+            </Principal>
+            <Dependent Role="T_Repairs">
+              <PropertyRef Name="FK_Request_Product" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Purche_Products_T_ProductList">
+          <End Role="T_ProductList" Type="Self.T_ProductList" Multiplicity="1" />
+          <End Role="T_Purche_Products" Type="Self.T_Purche_Products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_ProductList">
+              <PropertyRef Name="PK_Product_ID" />
+            </Principal>
+            <Dependent Role="T_Purche_Products">
+              <PropertyRef Name="FK_Purche_Product" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Receipt_Products_T_ProductList">
+          <End Role="T_ProductList" Type="Self.T_ProductList" Multiplicity="1" />
+          <End Role="T_Receipt_Products" Type="Self.T_Receipt_Products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_ProductList">
+              <PropertyRef Name="PK_Product_ID" />
+            </Principal>
+            <Dependent Role="T_Receipt_Products">
+              <PropertyRef Name="FK_Product_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_RepairProducts_T_ProductList">
+          <End Role="T_ProductList" Type="Self.T_ProductList" Multiplicity="1" />
+          <End Role="T_RepairProducts" Type="Self.T_RepairProducts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_ProductList">
+              <PropertyRef Name="PK_Product_ID" />
+            </Principal>
+            <Dependent Role="T_RepairProducts">
+              <PropertyRef Name="FK_Product_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Sale_Of_Goods_And_Services_Products_T_ProductList">
+          <End Role="T_ProductList" Type="Self.T_ProductList" Multiplicity="1" />
+          <End Role="T_Sale_Of_Goods_And_Services_Products" Type="Self.T_Sale_Of_Goods_And_Services_Products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_ProductList">
+              <PropertyRef Name="PK_Product_ID" />
+            </Principal>
+            <Dependent Role="T_Sale_Of_Goods_And_Services_Products">
+              <PropertyRef Name="FK_Product" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Purche_Products_T_Serial_Numbers">
+          <End Role="T_Serial_Numbers" Type="Self.T_Serial_Numbers" Multiplicity="0..1" />
+          <End Role="T_Purche_Products" Type="Self.T_Purche_Products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_Serial_Numbers">
+              <PropertyRef Name="PK_SN_ID" />
+            </Principal>
+            <Dependent Role="T_Purche_Products">
+              <PropertyRef Name="FK_SN" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Purche_Products_T_СompletedPurchasesList">
+          <End Role="T_СompletedPurchasesList" Type="Self.T_СompletedPurchasesList" Multiplicity="1" />
+          <End Role="T_Purche_Products" Type="Self.T_Purche_Products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_СompletedPurchasesList">
+              <PropertyRef Name="PK_Purchase_ID" />
+            </Principal>
+            <Dependent Role="T_Purche_Products">
+              <PropertyRef Name="FK_Purche" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_СompletedPurchasesList_T_PurcheStatus">
+          <End Role="T_PurcheStatus" Type="Self.T_PurcheStatus" Multiplicity="1" />
+          <End Role="T_СompletedPurchasesList" Type="Self.T_СompletedPurchasesList" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_PurcheStatus">
+              <PropertyRef Name="PK_Status_ID" />
+            </Principal>
+            <Dependent Role="T_СompletedPurchasesList">
+              <PropertyRef Name="FK_Rurche_Status" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Receipt_Products_T_Receipts_Of_Goods_And_Services">
+          <End Role="T_Receipts_Of_Goods_And_Services" Type="Self.T_Receipts_Of_Goods_And_Services" Multiplicity="1" />
+          <End Role="T_Receipt_Products" Type="Self.T_Receipt_Products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_Receipts_Of_Goods_And_Services">
+              <PropertyRef Name="PK_Receipt_ID" />
+            </Principal>
+            <Dependent Role="T_Receipt_Products">
+              <PropertyRef Name="FK_Receipt_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Receipts_Of_Goods_And_Services_T_StaffList">
+          <End Role="T_StaffList" Type="Self.T_StaffList" Multiplicity="1" />
+          <End Role="T_Receipts_Of_Goods_And_Services" Type="Self.T_Receipts_Of_Goods_And_Services" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_StaffList">
+              <PropertyRef Name="PK_Staff_ID" />
+            </Principal>
+            <Dependent Role="T_Receipts_Of_Goods_And_Services">
+              <PropertyRef Name="FK_Manager" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Receipts_Of_Goods_And_Services_T_Suppliers">
+          <End Role="T_Suppliers" Type="Self.T_Suppliers" Multiplicity="1" />
+          <End Role="T_Receipts_Of_Goods_And_Services" Type="Self.T_Receipts_Of_Goods_And_Services" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_Suppliers">
+              <PropertyRef Name="PK_Supplifer_ID" />
+            </Principal>
+            <Dependent Role="T_Receipts_Of_Goods_And_Services">
+              <PropertyRef Name="FK_Supplier" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_RepairProducts_T_Repairs">
+          <End Role="T_Repairs" Type="Self.T_Repairs" Multiplicity="1" />
+          <End Role="T_RepairProducts" Type="Self.T_RepairProducts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_Repairs">
+              <PropertyRef Name="PK_Request_Number" />
+            </Principal>
+            <Dependent Role="T_RepairProducts">
+              <PropertyRef Name="FK_Repair_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_RepairProducts_T_Serial_Numbers">
+          <End Role="T_Serial_Numbers" Type="Self.T_Serial_Numbers" Multiplicity="0..1" />
+          <End Role="T_RepairProducts" Type="Self.T_RepairProducts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_Serial_Numbers">
+              <PropertyRef Name="PK_SN_ID" />
+            </Principal>
+            <Dependent Role="T_RepairProducts">
+              <PropertyRef Name="FK_SN" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_CustomerInquiries_T_RepairStatus">
+          <End Role="T_RepairStatus" Type="Self.T_RepairStatus" Multiplicity="1" />
+          <End Role="T_Repairs" Type="Self.T_Repairs" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_RepairStatus">
+              <PropertyRef Name="PK_Status_ID" />
+            </Principal>
+            <Dependent Role="T_Repairs">
+              <PropertyRef Name="FK_Status" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_CustomerInquiries_T_StaffList">
+          <End Role="T_StaffList" Type="Self.T_StaffList" Multiplicity="1" />
+          <End Role="T_Repairs" Type="Self.T_Repairs" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_StaffList">
+              <PropertyRef Name="PK_Staff_ID" />
+            </Principal>
+            <Dependent Role="T_Repairs">
+              <PropertyRef Name="FK_Responsible_Staff" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_CustomerInquiries_T_StaffList1">
+          <End Role="T_StaffList" Type="Self.T_StaffList" Multiplicity="1" />
+          <End Role="T_Repairs" Type="Self.T_Repairs" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_StaffList">
+              <PropertyRef Name="PK_Staff_ID" />
+            </Principal>
+            <Dependent Role="T_Repairs">
+              <PropertyRef Name="FK_Manager" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Sale_Of_Goods_And_Services_Products_T_Sale_Of_Goods_And_Services">
+          <End Role="T_Sale_Of_Goods_And_Services" Type="Self.T_Sale_Of_Goods_And_Services" Multiplicity="1" />
+          <End Role="T_Sale_Of_Goods_And_Services_Products" Type="Self.T_Sale_Of_Goods_And_Services_Products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_Sale_Of_Goods_And_Services">
+              <PropertyRef Name="PK_Sale_ID" />
+            </Principal>
+            <Dependent Role="T_Sale_Of_Goods_And_Services_Products">
+              <PropertyRef Name="FK_T_Sale_Of_Goods_And_Services" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Sale_Of_Goods_And_Services_T_StaffList">
+          <End Role="T_StaffList" Type="Self.T_StaffList" Multiplicity="1" />
+          <End Role="T_Sale_Of_Goods_And_Services" Type="Self.T_Sale_Of_Goods_And_Services" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_StaffList">
+              <PropertyRef Name="PK_Staff_ID" />
+            </Principal>
+            <Dependent Role="T_Sale_Of_Goods_And_Services">
+              <PropertyRef Name="FK_Manager" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Sessions_T_SessionStatus">
+          <End Role="T_SessionStatus" Type="Self.T_SessionStatus" Multiplicity="1" />
+          <End Role="T_Sessions" Type="Self.T_Sessions" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_SessionStatus">
+              <PropertyRef Name="PK_Status_ID" />
+            </Principal>
+            <Dependent Role="T_Sessions">
+              <PropertyRef Name="FK_Status" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_StaffList_T_StaffPosition">
+          <End Role="T_StaffPosition" Type="Self.T_StaffPosition" Multiplicity="1" />
+          <End Role="T_StaffList" Type="Self.T_StaffList" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="T_StaffPosition">
+              <PropertyRef Name="PK_Position_ID" />
+            </Principal>
+            <Dependent Role="T_StaffList">
+              <PropertyRef Name="FK_Staff_Position" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="InterfaceEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Payment_Invoice_Status" EntityType="Self.Payment_Invoice_Status" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+          <EntitySet Name="T_AccesRights" EntityType="Self.T_AccesRights" />
+          <EntitySet Name="T_Bank" EntityType="Self.T_Bank" />
+          <EntitySet Name="T_Categories" EntityType="Self.T_Categories" />
+          <EntitySet Name="T_Consumption_Products" EntityType="Self.T_Consumption_Products" />
+          <EntitySet Name="T_Customer_Order_Products" EntityType="Self.T_Customer_Order_Products" />
+          <EntitySet Name="T_Customer_Orders" EntityType="Self.T_Customer_Orders" />
+          <EntitySet Name="T_Customers" EntityType="Self.T_Customers" />
+          <EntitySet Name="T_Internal_Сonsumption" EntityType="Self.T_Internal_Сonsumption" />
+          <EntitySet Name="T_LoginData" EntityType="Self.T_LoginData" />
+          <EntitySet Name="T_Order_Products" EntityType="Self.T_Order_Products" />
+          <EntitySet Name="T_Orders_To_Suppliers" EntityType="Self.T_Orders_To_Suppliers" />
+          <EntitySet Name="T_Payment_Invoices" EntityType="Self.T_Payment_Invoices" />
+          <EntitySet Name="T_Product_Serial_Numbers" EntityType="Self.T_Product_Serial_Numbers" />
+          <EntitySet Name="T_ProductList" EntityType="Self.T_ProductList" />
+          <EntitySet Name="T_Purche_Products" EntityType="Self.T_Purche_Products" />
+          <EntitySet Name="T_PurcheStatus" EntityType="Self.T_PurcheStatus" />
+          <EntitySet Name="T_Receipt_Products" EntityType="Self.T_Receipt_Products" />
+          <EntitySet Name="T_Receipts_Of_Goods_And_Services" EntityType="Self.T_Receipts_Of_Goods_And_Services" />
+          <EntitySet Name="T_RepairProducts" EntityType="Self.T_RepairProducts" />
+          <EntitySet Name="T_Repairs" EntityType="Self.T_Repairs" />
+          <EntitySet Name="T_RepairStatus" EntityType="Self.T_RepairStatus" />
+          <EntitySet Name="T_Sale_Of_Goods_And_Services" EntityType="Self.T_Sale_Of_Goods_And_Services" />
+          <EntitySet Name="T_Sale_Of_Goods_And_Services_Products" EntityType="Self.T_Sale_Of_Goods_And_Services_Products" />
+          <EntitySet Name="T_Serial_Numbers" EntityType="Self.T_Serial_Numbers" />
+          <EntitySet Name="T_Sessions" EntityType="Self.T_Sessions" />
+          <EntitySet Name="T_SessionStatus" EntityType="Self.T_SessionStatus" />
+          <EntitySet Name="T_SN_Status" EntityType="Self.T_SN_Status" />
+          <EntitySet Name="T_StaffList" EntityType="Self.T_StaffList" />
+          <EntitySet Name="T_StaffPosition" EntityType="Self.T_StaffPosition" />
+          <EntitySet Name="T_Suppliers" EntityType="Self.T_Suppliers" />
+          <EntitySet Name="T_СompletedPurchasesList" EntityType="Self.T_СompletedPurchasesList" />
+          <AssociationSet Name="FK_T_Payment_Invoices_Payment_Invoice_Status" Association="Self.FK_T_Payment_Invoices_Payment_Invoice_Status">
+            <End Role="Payment_Invoice_Status" EntitySet="Payment_Invoice_Status" />
+            <End Role="T_Payment_Invoices" EntitySet="T_Payment_Invoices" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_LoginData_T_AccesRights" Association="Self.FK_T_LoginData_T_AccesRights">
+            <End Role="T_AccesRights" EntitySet="T_AccesRights" />
+            <End Role="T_LoginData" EntitySet="T_LoginData" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Customers_T_Bank" Association="Self.FK_T_Customers_T_Bank">
+            <End Role="T_Bank" EntitySet="T_Bank" />
+            <End Role="T_Customers" EntitySet="T_Customers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Suppliers_T_Bank" Association="Self.FK_T_Suppliers_T_Bank">
+            <End Role="T_Bank" EntitySet="T_Bank" />
+            <End Role="T_Suppliers" EntitySet="T_Suppliers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_ProductList_T_Categories" Association="Self.FK_T_ProductList_T_Categories">
+            <End Role="T_Categories" EntitySet="T_Categories" />
+            <End Role="T_ProductList" EntitySet="T_ProductList" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Consumption_Products_T_Internal_Сonsumption" Association="Self.FK_T_Consumption_Products_T_Internal_Сonsumption">
+            <End Role="T_Internal_Сonsumption" EntitySet="T_Internal_Сonsumption" />
+            <End Role="T_Consumption_Products" EntitySet="T_Consumption_Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Consumption_Products_T_ProductList" Association="Self.FK_T_Consumption_Products_T_ProductList">
+            <End Role="T_ProductList" EntitySet="T_ProductList" />
+            <End Role="T_Consumption_Products" EntitySet="T_Consumption_Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Customer_Order_Products_T_Customer_Orders" Association="Self.FK_T_Customer_Order_Products_T_Customer_Orders">
+            <End Role="T_Customer_Orders" EntitySet="T_Customer_Orders" />
+            <End Role="T_Customer_Order_Products" EntitySet="T_Customer_Order_Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Customer_Order_Products_T_ProductList" Association="Self.FK_T_Customer_Order_Products_T_ProductList">
+            <End Role="T_ProductList" EntitySet="T_ProductList" />
+            <End Role="T_Customer_Order_Products" EntitySet="T_Customer_Order_Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Customer_Orders_T_Customers" Association="Self.FK_T_Customer_Orders_T_Customers">
+            <End Role="T_Customers" EntitySet="T_Customers" />
+            <End Role="T_Customer_Orders" EntitySet="T_Customer_Orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Customer_Orders_T_StaffList" Association="Self.FK_T_Customer_Orders_T_StaffList">
+            <End Role="T_StaffList" EntitySet="T_StaffList" />
+            <End Role="T_Customer_Orders" EntitySet="T_Customer_Orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Sale_Of_Goods_And_Services_T_Customer_Orders" Association="Self.FK_T_Sale_Of_Goods_And_Services_T_Customer_Orders">
+            <End Role="T_Customer_Orders" EntitySet="T_Customer_Orders" />
+            <End Role="T_Sale_Of_Goods_And_Services" EntitySet="T_Sale_Of_Goods_And_Services" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_CustomerInquiries_T_Customers" Association="Self.FK_T_CustomerInquiries_T_Customers">
+            <End Role="T_Customers" EntitySet="T_Customers" />
+            <End Role="T_Repairs" EntitySet="T_Repairs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Payment_Invoices_T_Customers" Association="Self.FK_T_Payment_Invoices_T_Customers">
+            <End Role="T_Customers" EntitySet="T_Customers" />
+            <End Role="T_Payment_Invoices" EntitySet="T_Payment_Invoices" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Sale_Of_Goods_And_Services_T_Customers" Association="Self.FK_T_Sale_Of_Goods_And_Services_T_Customers">
+            <End Role="T_Customers" EntitySet="T_Customers" />
+            <End Role="T_Sale_Of_Goods_And_Services" EntitySet="T_Sale_Of_Goods_And_Services" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Sessions_T_LoginData" Association="Self.FK_T_Sessions_T_LoginData">
+            <End Role="T_LoginData" EntitySet="T_LoginData" />
+            <End Role="T_Sessions" EntitySet="T_Sessions" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Order_Products_T_Orders_To_Suppliers" Association="Self.FK_T_Order_Products_T_Orders_To_Suppliers">
+            <End Role="T_Orders_To_Suppliers" EntitySet="T_Orders_To_Suppliers" />
+            <End Role="T_Order_Products" EntitySet="T_Order_Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Order_Products_T_ProductList" Association="Self.FK_T_Order_Products_T_ProductList">
+            <End Role="T_ProductList" EntitySet="T_ProductList" />
+            <End Role="T_Order_Products" EntitySet="T_Order_Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Orders_To_Suppliers_T_StaffList" Association="Self.FK_T_Orders_To_Suppliers_T_StaffList">
+            <End Role="T_StaffList" EntitySet="T_StaffList" />
+            <End Role="T_Orders_To_Suppliers" EntitySet="T_Orders_To_Suppliers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Orders_To_Suppliers_T_Suppliers" Association="Self.FK_T_Orders_To_Suppliers_T_Suppliers">
+            <End Role="T_Suppliers" EntitySet="T_Suppliers" />
+            <End Role="T_Orders_To_Suppliers" EntitySet="T_Orders_To_Suppliers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Payment_Invoices_T_Sale_Of_Goods_And_Services" Association="Self.FK_T_Payment_Invoices_T_Sale_Of_Goods_And_Services">
+            <End Role="T_Sale_Of_Goods_And_Services" EntitySet="T_Sale_Of_Goods_And_Services" />
+            <End Role="T_Payment_Invoices" EntitySet="T_Payment_Invoices" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Product_Serial_Numbers_T_ProductList" Association="Self.FK_T_Product_Serial_Numbers_T_ProductList">
+            <End Role="T_ProductList" EntitySet="T_ProductList" />
+            <End Role="T_Product_Serial_Numbers" EntitySet="T_Product_Serial_Numbers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Product_Serial_Numbers_T_Serial_Numbers" Association="Self.FK_T_Product_Serial_Numbers_T_Serial_Numbers">
+            <End Role="T_Serial_Numbers" EntitySet="T_Serial_Numbers" />
+            <End Role="T_Product_Serial_Numbers" EntitySet="T_Product_Serial_Numbers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Product_Serial_Numbers_T_SN_Status" Association="Self.FK_T_Product_Serial_Numbers_T_SN_Status">
+            <End Role="T_SN_Status" EntitySet="T_SN_Status" />
+            <End Role="T_Product_Serial_Numbers" EntitySet="T_Product_Serial_Numbers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_CustomerInquiries_T_ProductList" Association="Self.FK_T_CustomerInquiries_T_ProductList">
+            <End Role="T_ProductList" EntitySet="T_ProductList" />
+            <End Role="T_Repairs" EntitySet="T_Repairs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Purche_Products_T_ProductList" Association="Self.FK_T_Purche_Products_T_ProductList">
+            <End Role="T_ProductList" EntitySet="T_ProductList" />
+            <End Role="T_Purche_Products" EntitySet="T_Purche_Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Receipt_Products_T_ProductList" Association="Self.FK_T_Receipt_Products_T_ProductList">
+            <End Role="T_ProductList" EntitySet="T_ProductList" />
+            <End Role="T_Receipt_Products" EntitySet="T_Receipt_Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_RepairProducts_T_ProductList" Association="Self.FK_T_RepairProducts_T_ProductList">
+            <End Role="T_ProductList" EntitySet="T_ProductList" />
+            <End Role="T_RepairProducts" EntitySet="T_RepairProducts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Sale_Of_Goods_And_Services_Products_T_ProductList" Association="Self.FK_T_Sale_Of_Goods_And_Services_Products_T_ProductList">
+            <End Role="T_ProductList" EntitySet="T_ProductList" />
+            <End Role="T_Sale_Of_Goods_And_Services_Products" EntitySet="T_Sale_Of_Goods_And_Services_Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Purche_Products_T_Serial_Numbers" Association="Self.FK_T_Purche_Products_T_Serial_Numbers">
+            <End Role="T_Serial_Numbers" EntitySet="T_Serial_Numbers" />
+            <End Role="T_Purche_Products" EntitySet="T_Purche_Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Purche_Products_T_СompletedPurchasesList" Association="Self.FK_T_Purche_Products_T_СompletedPurchasesList">
+            <End Role="T_СompletedPurchasesList" EntitySet="T_СompletedPurchasesList" />
+            <End Role="T_Purche_Products" EntitySet="T_Purche_Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_СompletedPurchasesList_T_PurcheStatus" Association="Self.FK_T_СompletedPurchasesList_T_PurcheStatus">
+            <End Role="T_PurcheStatus" EntitySet="T_PurcheStatus" />
+            <End Role="T_СompletedPurchasesList" EntitySet="T_СompletedPurchasesList" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Receipt_Products_T_Receipts_Of_Goods_And_Services" Association="Self.FK_T_Receipt_Products_T_Receipts_Of_Goods_And_Services">
+            <End Role="T_Receipts_Of_Goods_And_Services" EntitySet="T_Receipts_Of_Goods_And_Services" />
+            <End Role="T_Receipt_Products" EntitySet="T_Receipt_Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Receipts_Of_Goods_And_Services_T_StaffList" Association="Self.FK_T_Receipts_Of_Goods_And_Services_T_StaffList">
+            <End Role="T_StaffList" EntitySet="T_StaffList" />
+            <End Role="T_Receipts_Of_Goods_And_Services" EntitySet="T_Receipts_Of_Goods_And_Services" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Receipts_Of_Goods_And_Services_T_Suppliers" Association="Self.FK_T_Receipts_Of_Goods_And_Services_T_Suppliers">
+            <End Role="T_Suppliers" EntitySet="T_Suppliers" />
+            <End Role="T_Receipts_Of_Goods_And_Services" EntitySet="T_Receipts_Of_Goods_And_Services" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_RepairProducts_T_Repairs" Association="Self.FK_T_RepairProducts_T_Repairs">
+            <End Role="T_Repairs" EntitySet="T_Repairs" />
+            <End Role="T_RepairProducts" EntitySet="T_RepairProducts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_RepairProducts_T_Serial_Numbers" Association="Self.FK_T_RepairProducts_T_Serial_Numbers">
+            <End Role="T_Serial_Numbers" EntitySet="T_Serial_Numbers" />
+            <End Role="T_RepairProducts" EntitySet="T_RepairProducts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_CustomerInquiries_T_RepairStatus" Association="Self.FK_T_CustomerInquiries_T_RepairStatus">
+            <End Role="T_RepairStatus" EntitySet="T_RepairStatus" />
+            <End Role="T_Repairs" EntitySet="T_Repairs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_CustomerInquiries_T_StaffList" Association="Self.FK_T_CustomerInquiries_T_StaffList">
+            <End Role="T_StaffList" EntitySet="T_StaffList" />
+            <End Role="T_Repairs" EntitySet="T_Repairs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_CustomerInquiries_T_StaffList1" Association="Self.FK_T_CustomerInquiries_T_StaffList1">
+            <End Role="T_StaffList" EntitySet="T_StaffList" />
+            <End Role="T_Repairs" EntitySet="T_Repairs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Sale_Of_Goods_And_Services_Products_T_Sale_Of_Goods_And_Services" Association="Self.FK_T_Sale_Of_Goods_And_Services_Products_T_Sale_Of_Goods_And_Services">
+            <End Role="T_Sale_Of_Goods_And_Services" EntitySet="T_Sale_Of_Goods_And_Services" />
+            <End Role="T_Sale_Of_Goods_And_Services_Products" EntitySet="T_Sale_Of_Goods_And_Services_Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Sale_Of_Goods_And_Services_T_StaffList" Association="Self.FK_T_Sale_Of_Goods_And_Services_T_StaffList">
+            <End Role="T_StaffList" EntitySet="T_StaffList" />
+            <End Role="T_Sale_Of_Goods_And_Services" EntitySet="T_Sale_Of_Goods_And_Services" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Sessions_T_SessionStatus" Association="Self.FK_T_Sessions_T_SessionStatus">
+            <End Role="T_SessionStatus" EntitySet="T_SessionStatus" />
+            <End Role="T_Sessions" EntitySet="T_Sessions" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_StaffList_T_StaffPosition" Association="Self.FK_T_StaffList_T_StaffPosition">
+            <End Role="T_StaffPosition" EntitySet="T_StaffPosition" />
+            <End Role="T_StaffList" EntitySet="T_StaffList" />
+          </AssociationSet>
+          <FunctionImport Name="AddOrderWithProducts">
+            <Parameter Name="Supplifer" Mode="In" Type="Int32" />
+            <Parameter Name="Comment" Mode="In" Type="String" />
+            <Parameter Name="Manager" Mode="In" Type="Int32" />
+            <Parameter Name="Document" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="proc_create_purchase_with_products">
+            <Parameter Name="Extended_Warranty" Mode="In" Type="Boolean" />
+            <Parameter Name="Products" Mode="In" Type="String" />
+            <Parameter Name="SerialNumbers" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_alterdiagram">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+            <Parameter Name="version" Mode="In" Type="Int32" />
+            <Parameter Name="definition" Mode="In" Type="Binary" />
+          </FunctionImport>
+          <FunctionImport Name="sp_creatediagram">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+            <Parameter Name="version" Mode="In" Type="Int32" />
+            <Parameter Name="definition" Mode="In" Type="Binary" />
+          </FunctionImport>
+          <FunctionImport Name="sp_dropdiagram">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_helpdiagramdefinition" ReturnType="Collection(intModel.sp_helpdiagramdefinition_Result)">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_helpdiagrams" ReturnType="Collection(intModel.sp_helpdiagrams_Result)">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_renamediagram">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+            <Parameter Name="new_diagramname" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_upgraddiagrams" />
+        </EntityContainer>
+        <ComplexType Name="sp_helpdiagramdefinition_Result">
+          <Property Type="Int32" Name="version" Nullable="true" />
+          <Property Type="Binary" Name="definition" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="sp_helpdiagrams_Result">
+          <Property Type="String" Name="Database" Nullable="true" MaxLength="128" />
+          <Property Type="String" Name="Name" Nullable="false" MaxLength="128" />
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="String" Name="Owner" Nullable="true" MaxLength="128" />
+          <Property Type="Int32" Name="OwnerID" Nullable="false" />
+        </ComplexType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище intModelContainer" CdmEntityContainer="InterfaceEntities">
+          <EntitySetMapping Name="Payment_Invoice_Status">
+            <EntityTypeMapping TypeName="intModel.Payment_Invoice_Status">
+              <MappingFragment StoreEntitySet="Payment_Invoice_Status">
+                <ScalarProperty Name="PK_Status_ID" ColumnName="PK_Status_ID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="intModel.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="T_AccesRights">
+            <EntityTypeMapping TypeName="intModel.T_AccesRights">
+              <MappingFragment StoreEntitySet="T_AccesRights">
+                <ScalarProperty Name="PK_Access_Rights_ID" ColumnName="PK_Access_Rights_ID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="T_Bank">
+            <EntityTypeMapping TypeName="intModel.T_Bank">
+              <MappingFragment StoreEntitySet="T_Bank">
+                <ScalarProperty Name="BIK" ColumnName="BIK" />
+                <ScalarProperty Name="Correspondent_Account" ColumnName="Correspondent_Account" />
+                <ScalarProperty Name="Bank_Name" ColumnName="Bank_Name" />
+                <ScalarProperty Name="Name_For_Print" ColumnName="Name_For_Print" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="T_Categories">
+            <EntityTypeMapping TypeName="intModel.T_Categories">
+              <MappingFragment StoreEntitySet="T_Categories">
+                <ScalarProperty Name="Category_ID" ColumnName="Category_ID" />
+                <ScalarProperty Name="Category_Name" ColumnName="Category_Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="T_Consumption_Products">
+            <EntityTypeMapping TypeName="intModel.T_Consumption_Products">
+              <MappingFragment StoreEntitySet="T_Consumption_Products">
+                <ScalarProperty Name="PK_Record_ID" ColumnName="PK_Record_ID" />
+                <ScalarProperty Name="FK_Product_ID" ColumnName="FK_Product_ID" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+                <ScalarProperty Name="FK_Consumption_ID" ColumnName="FK_Consumption_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="T_Customer_Order_Products">
+            <EntityTypeMapping TypeName="intModel.T_Customer_Order_Products">
+              <MappingFragment StoreEntitySet="T_Customer_Order_Products">
+                <ScalarProperty Name="Entry_Number" ColumnName="Entry_Number" />
+                <ScalarProperty Name="FK_Product" ColumnName="FK_Product" />
+                <ScalarProperty Name="FK_Customer_Order" ColumnName="FK_Customer_Order" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="T_Customer_Orders">
+            <EntityTypeMapping TypeName="intModel.T_Customer_Orders">
+              <MappingFragment StoreEntitySet="T_Customer_Orders">
+                <ScalarProperty Name="PK_Order_ID" ColumnName="PK_Order_ID" />
+                <ScalarProperty Name="FK_Customer" ColumnName="FK_Customer" />
+                <ScalarProperty Name="Date" ColumnName="Date" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+                <ScalarProperty Name="Comment" ColumnName="Comment" />
+                <ScalarProperty Name="FK_Manager" ColumnName="FK_Manager" />
+                <ScalarProperty Name="Document_Number" ColumnName="Document_Number" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="T_Customers">
+            <EntityTypeMapping TypeName="intModel.T_Customers">
+              <MappingFragment StoreEntitySet="T_Customers">
+                <ScalarProperty Name="PK_Customer_ID" ColumnName="PK_Customer_ID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Name_For_Print" ColumnName="Name_For_Print" />
+                <ScalarProperty Name="Organization" ColumnName="Organization" />
+                <ScalarProperty Name="INN" ColumnName="INN" />
+                <ScalarProperty Name="KPP" ColumnName="KPP" />
+                <ScalarProperty Name="Аddress" ColumnName="Аddress" />
+                <ScalarProperty Name="Phone_Number" ColumnName="Phone_Number" />
+                <ScalarProperty Name="Mail_Addres" ColumnName="Mail_Addres" />
+                <ScalarProperty Name="Fax_Number" ColumnName="Fax_Number" />
+                <ScalarProperty Name="Payment_Account" ColumnName="Payment_Account" />
+                <ScalarProperty Name="FK_BIK" ColumnName="FK_BIK" />
+                <ScalarProperty Name="OGRN" ColumnName="OGRN" />
+                <ScalarProperty Name="OKPO" ColumnName="OKPO" />
+                <ScalarProperty Name="OKVED" ColumnName="OKVED" />
+                <ScalarProperty Name="EMAIL" ColumnName="EMAIL" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="T_Internal_Сonsumption">
+            <EntityTypeMapping TypeName="intModel.T_Internal_Сonsumption">
+              <MappingFragment StoreEntitySet="T_Internal_Сonsumption">
+                <ScalarProperty Name="PK_Consumption_ID" ColumnName="PK_Consumption_ID" />
+                <ScalarProperty Name="Date" ColumnName="Date" />
+                <ScalarProperty Name="Reason" ColumnName="Reason" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="T_LoginData">
+            <EntityTypeMapping TypeName="intModel.T_LoginData">
+              <MappingFragment StoreEntitySet="T_LoginData">
+                <ScalarProperty Name="PK_Account_ID" ColumnName="PK_Account_ID" />
+                <ScalarProperty Name="Login" ColumnName="Login" />
+                <ScalarProperty Name="Pass_Hash" ColumnName="Pass_Hash" />
+                <ScalarProperty Name="Pass_Salt" ColumnName="Pass_Salt" />
+                <ScalarProperty Name="FK_Access_Rights" ColumnName="FK_Access_Rights" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="T_Order_Products">
+            <EntityTypeMapping TypeName="intModel.T_Order_Products">
+              <MappingFragment StoreEntitySet="T_Order_Products">
+                <ScalarProperty Name="PK_Entry_Number" ColumnName="PK_Entry_Number" />
+                <ScalarProperty Name="FK_Product_ID" ColumnName="FK_Product_ID" />
+                <ScalarProperty Name="Price_With_NDS" ColumnName="Price_With_NDS" />
+                <ScalarProperty Name="NDS_Percentage" ColumnName="NDS_Percentage" />
+                <ScalarProperty Name="NDS" ColumnName="NDS" />
+                <ScalarProperty Name="Price_Without_NDS" ColumnName="Price_Without_NDS" />
+                <ScalarProperty Name="FK_Order_ID" ColumnName="FK_Order_ID" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="T_Orders_To_Suppliers">
+            <EntityTypeMapping TypeName="intModel.T_Orders_To_Suppliers">
+              <MappingFragment StoreEntitySet="T_Orders_To_Suppliers">
+                <ScalarProperty Name="PK_Order_ID" ColumnName="PK_Order_ID" />
+                <ScalarProperty Name="Order_Date" ColumnName="Order_Date" />
+                <ScalarProperty Name="Order_Price" ColumnName="Order_Price" />
+                <ScalarProperty Name="FK_Supplier" ColumnName="FK_Supplier" />
+                <ScalarProperty Name="Comment" ColumnName="Comment" />
+                <ScalarProperty Name="FK_Manager" ColumnName="FK_Manager" />
+                <ScalarProperty Name="Document_Number" ColumnName="Document_Number" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="T_Payment_Invoices">
+            <EntityTypeMapping TypeName="intModel.T_Payment_Invoices">
+              <MappingFragment StoreEntitySet="T_Payment_Invoices">
+                <ScalarProperty Name="PK_Invoice_ID" ColumnName="PK_Invoice_ID" />
+                <ScalarProperty Name="FK_Customer" ColumnName="FK_Customer" />
+                <ScalarProperty Name="FK_Status" ColumnName="FK_Status" />
+                <ScalarProperty Name="FK_T_Sale_Of_Goods_And_Services" ColumnName="FK_T_Sale_Of_Goods_And_Services" />
+                <ScalarProperty Name="Amount_To_Be_Paid" ColumnName="Amount_To_Be_Paid" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="T_Product_Serial_Numbers">
+            <EntityTypeMapping TypeName="intModel.T_Product_Serial_Numbers">
+              <MappingFragment StoreEntitySet="T_Product_Serial_Numbers">
+                <ScalarProperty Name="PK_Record_ID" ColumnName="PK_Record_ID" />
+                <ScalarProperty Name="FK_SN" ColumnName="FK_SN" />
+                <ScalarProperty Name="FK_Product" ColumnName="FK_Product" />
+                <ScalarProperty Name="FK_SN_Status" ColumnName="FK_SN_Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="T_ProductList">
+            <EntityTypeMapping TypeName="intModel.T_ProductList">
+              <MappingFragment StoreEntitySet="T_ProductList">
+                <ScalarProperty Name="PK_Product_ID" ColumnName="PK_Product_ID" />
+                <ScalarProperty Name="Product_Name" ColumnName="Product_Name" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+                <ScalarProperty Name="Quantity_In_Stock" ColumnName="Quantity_In_Stock" />
+                <ScalarProperty Name="Warranty_Period" ColumnName="Warranty_Period" />
+                <ScalarProperty Name="For_Repairs" ColumnName="For_Repairs" />
+                <ScalarProperty Name="Name_For_Print" ColumnName="Name_For_Print" />
+                <ScalarProperty Name="FK_Category" ColumnName="FK_Category" />
+                <ScalarProperty Name="Barcode" ColumnName="Barcode" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="T_Purche_Products">
+            <EntityTypeMapping TypeName="intModel.T_Purche_Products">
+              <MappingFragment StoreEntitySet="T_Purche_Products">
+                <ScalarProperty Name="PK_Record_ID" ColumnName="PK_Record_ID" />
+                <ScalarProperty Name="FK_Purche_Product" ColumnName="FK_Purche_Product" />
+                <ScalarProperty Name="FK_Purche" ColumnName="FK_Purche" />
+                <ScalarProperty Name="FK_SN" ColumnName="FK_SN" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="T_PurcheStatus">
+            <EntityTypeMapping TypeName="intModel.T_PurcheStatus">
+              <MappingFragment StoreEntitySet="T_PurcheStatus">
+                <ScalarProperty Name="PK_Status_ID" ColumnName="PK_Status_ID" />
+                <ScalarProperty Name="Status_Name" ColumnName="Status_Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="T_Receipt_Products">
+            <EntityTypeMapping TypeName="intModel.T_Receipt_Products">
+              <MappingFragment StoreEntitySet="T_Receipt_Products">
+                <ScalarProperty Name="PK_Entry_Number" ColumnName="PK_Entry_Number" />
+                <ScalarProperty Name="FK_Product_ID" ColumnName="FK_Product_ID" />
+                <ScalarProperty Name="Price_With_NDS" ColumnName="Price_With_NDS" />
+                <ScalarProperty Name="Country_Of_Origin" ColumnName="Country_Of_Origin" />
+                <ScalarProperty Name="GTD" ColumnName="GTD" />
+                <ScalarProperty Name="NDS_Percentage" ColumnName="NDS_Percentage" />
+                <ScalarProperty Name="NDS" ColumnName="NDS" />
+                <ScalarProperty Name="Price_Without_NDS" ColumnName="Price_Without_NDS" />
+                <ScalarProperty Name="FK_Receipt_ID" ColumnName="FK_Receipt_ID" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="T_Receipts_Of_Goods_And_Services">
+            <EntityTypeMapping TypeName="intModel.T_Receipts_Of_Goods_And_Services">
+              <MappingFragment StoreEntitySet="T_Receipts_Of_Goods_And_Services">
+                <ScalarProperty Name="PK_Receipt_ID" ColumnName="PK_Receipt_ID" />
+                <ScalarProperty Name="Receipt_Date" ColumnName="Receipt_Date" />
+                <ScalarProperty Name="Receipt_Price" ColumnName="Receipt_Price" />
+                <ScalarProperty Name="FK_Supplier" ColumnName="FK_Supplier" />
+                <ScalarProperty Name="Comment" ColumnName="Comment" />
+                <ScalarProperty Name="FK_Order_ID" ColumnName="FK_Order_ID" />
+                <ScalarProperty Name="FK_Manager" ColumnName="FK_Manager" />
+                <ScalarProperty Name="Document_Number" ColumnName="Document_Number" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="T_RepairProducts">
+            <EntityTypeMapping TypeName="intModel.T_RepairProducts">
+              <MappingFragment StoreEntitySet="T_RepairProducts">
+                <ScalarProperty Name="PK_Record_ID" ColumnName="PK_Record_ID" />
+                <ScalarProperty Name="FK_Repair_ID" ColumnName="FK_Repair_ID" />
+                <ScalarProperty Name="FK_Product_ID" ColumnName="FK_Product_ID" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+                <ScalarProperty Name="FK_SN" ColumnName="FK_SN" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="T_Repairs">
+            <EntityTypeMapping TypeName="intModel.T_Repairs">
+              <MappingFragment StoreEntitySet="T_Repairs">
+                <ScalarProperty Name="PK_Request_Number" ColumnName="PK_Request_Number" />
+                <ScalarProperty Name="FK_Customer" ColumnName="FK_Customer" />
+                <ScalarProperty Name="FK_Responsible_Staff" ColumnName="FK_Responsible_Staff" />
+                <ScalarProperty Name="FK_Request_Product" ColumnName="FK_Request_Product" />
+                <ScalarProperty Name="Request_Reason" ColumnName="Request_Reason" />
+                <ScalarProperty Name="FK_Manager" ColumnName="FK_Manager" />
+                <ScalarProperty Name="FK_Status" ColumnName="FK_Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="T_RepairStatus">
+            <EntityTypeMapping TypeName="intModel.T_RepairStatus">
+              <MappingFragment StoreEntitySet="T_RepairStatus">
+                <ScalarProperty Name="PK_Status_ID" ColumnName="PK_Status_ID" />
+                <ScalarProperty Name="Status_Name" ColumnName="Status_Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="T_Sale_Of_Goods_And_Services">
+            <EntityTypeMapping TypeName="intModel.T_Sale_Of_Goods_And_Services">
+              <MappingFragment StoreEntitySet="T_Sale_Of_Goods_And_Services">
+                <ScalarProperty Name="PK_Sale_ID" ColumnName="PK_Sale_ID" />
+                <ScalarProperty Name="FK_Customer" ColumnName="FK_Customer" />
+                <ScalarProperty Name="Date" ColumnName="Date" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+                <ScalarProperty Name="Comment" ColumnName="Comment" />
+                <ScalarProperty Name="FK_Manager" ColumnName="FK_Manager" />
+                <ScalarProperty Name="Document_Number" ColumnName="Document_Number" />
+                <ScalarProperty Name="FK_Customer_Order" ColumnName="FK_Customer_Order" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="T_Sale_Of_Goods_And_Services_Products">
+            <EntityTypeMapping TypeName="intModel.T_Sale_Of_Goods_And_Services_Products">
+              <MappingFragment StoreEntitySet="T_Sale_Of_Goods_And_Services_Products">
+                <ScalarProperty Name="Entry_Number" ColumnName="Entry_Number" />
+                <ScalarProperty Name="FK_Product" ColumnName="FK_Product" />
+                <ScalarProperty Name="FK_T_Sale_Of_Goods_And_Services" ColumnName="FK_T_Sale_Of_Goods_And_Services" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="T_Serial_Numbers">
+            <EntityTypeMapping TypeName="intModel.T_Serial_Numbers">
+              <MappingFragment StoreEntitySet="T_Serial_Numbers">
+                <ScalarProperty Name="PK_SN_ID" ColumnName="PK_SN_ID" />
+                <ScalarProperty Name="Serial_Numner" ColumnName="Serial_Numner" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="T_Sessions">
+            <EntityTypeMapping TypeName="intModel.T_Sessions">
+              <MappingFragment StoreEntitySet="T_Sessions">
+                <ScalarProperty Name="PK_Session_ID" ColumnName="PK_Session_ID" />
+                <ScalarProperty Name="FK_Account" ColumnName="FK_Account" />
+                <ScalarProperty Name="FK_Status" ColumnName="FK_Status" />
+                <ScalarProperty Name="Date" ColumnName="Date" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="T_SessionStatus">
+            <EntityTypeMapping TypeName="intModel.T_SessionStatus">
+              <MappingFragment StoreEntitySet="T_SessionStatus">
+                <ScalarProperty Name="PK_Status_ID" ColumnName="PK_Status_ID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="T_SN_Status">
+            <EntityTypeMapping TypeName="intModel.T_SN_Status">
+              <MappingFragment StoreEntitySet="T_SN_Status">
+                <ScalarProperty Name="PK_Status_ID" ColumnName="PK_Status_ID" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="T_StaffList">
+            <EntityTypeMapping TypeName="intModel.T_StaffList">
+              <MappingFragment StoreEntitySet="T_StaffList">
+                <ScalarProperty Name="PK_Staff_ID" ColumnName="PK_Staff_ID" />
+                <ScalarProperty Name="Staff_Name" ColumnName="Staff_Name" />
+                <ScalarProperty Name="FK_Staff_Position" ColumnName="FK_Staff_Position" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="T_StaffPosition">
+            <EntityTypeMapping TypeName="intModel.T_StaffPosition">
+              <MappingFragment StoreEntitySet="T_StaffPosition">
+                <ScalarProperty Name="PK_Position_ID" ColumnName="PK_Position_ID" />
+                <ScalarProperty Name="Position_Name" ColumnName="Position_Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="T_Suppliers">
+            <EntityTypeMapping TypeName="intModel.T_Suppliers">
+              <MappingFragment StoreEntitySet="T_Suppliers">
+                <ScalarProperty Name="PK_Supplifer_ID" ColumnName="PK_Supplifer_ID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Name_For_Print" ColumnName="Name_For_Print" />
+                <ScalarProperty Name="INN" ColumnName="INN" />
+                <ScalarProperty Name="KPP" ColumnName="KPP" />
+                <ScalarProperty Name="Payment_Account" ColumnName="Payment_Account" />
+                <ScalarProperty Name="FK_BIK" ColumnName="FK_BIK" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="T_СompletedPurchasesList">
+            <EntityTypeMapping TypeName="intModel.T_СompletedPurchasesList">
+              <MappingFragment StoreEntitySet="T_СompletedPurchasesList">
+                <ScalarProperty Name="PK_Purchase_ID" ColumnName="PK_Purchase_ID" />
+                <ScalarProperty Name="Extended_Warranty" ColumnName="Extended_Warranty" />
+                <ScalarProperty Name="Date_Of_Purchase" ColumnName="Date_Of_Purchase" />
+                <ScalarProperty Name="FK_Rurche_Status" ColumnName="FK_Rurche_Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="AddOrderWithProducts" FunctionName="Хранилище intModel.AddOrderWithProducts" />
+          <FunctionImportMapping FunctionImportName="proc_create_purchase_with_products" FunctionName="Хранилище intModel.proc_create_purchase_with_products" />
+          <FunctionImportMapping FunctionImportName="sp_alterdiagram" FunctionName="Хранилище intModel.sp_alterdiagram" />
+          <FunctionImportMapping FunctionImportName="sp_creatediagram" FunctionName="Хранилище intModel.sp_creatediagram" />
+          <FunctionImportMapping FunctionImportName="sp_dropdiagram" FunctionName="Хранилище intModel.sp_dropdiagram" />
+          <FunctionImportMapping FunctionImportName="sp_helpdiagramdefinition" FunctionName="Хранилище intModel.sp_helpdiagramdefinition">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="intModel.sp_helpdiagramdefinition_Result">
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_helpdiagrams" FunctionName="Хранилище intModel.sp_helpdiagrams">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="intModel.sp_helpdiagrams_Result">
+                <ScalarProperty Name="Database" ColumnName="Database" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Owner" ColumnName="Owner" />
+                <ScalarProperty Name="OwnerID" ColumnName="OwnerID" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_renamediagram" FunctionName="Хранилище intModel.sp_renamediagram" />
+          <FunctionImportMapping FunctionImportName="sp_upgraddiagrams" FunctionName="Хранилище intModel.sp_upgraddiagrams" />
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

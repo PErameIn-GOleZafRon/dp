@@ -1,0 +1,393 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="Хранилище intModelContainer" CdmEntityContainer="InterfaceEntities">
+    <EntitySetMapping Name="Payment_Invoice_Status">
+      <EntityTypeMapping TypeName="intModel.Payment_Invoice_Status">
+        <MappingFragment StoreEntitySet="Payment_Invoice_Status">
+          <ScalarProperty Name="PK_Status_ID" ColumnName="PK_Status_ID" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="sysdiagrams">
+      <EntityTypeMapping TypeName="intModel.sysdiagrams">
+        <MappingFragment StoreEntitySet="sysdiagrams">
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+          <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+          <ScalarProperty Name="version" ColumnName="version" />
+          <ScalarProperty Name="definition" ColumnName="definition" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="T_AccesRights">
+      <EntityTypeMapping TypeName="intModel.T_AccesRights">
+        <MappingFragment StoreEntitySet="T_AccesRights">
+          <ScalarProperty Name="PK_Access_Rights_ID" ColumnName="PK_Access_Rights_ID" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="T_Bank">
+      <EntityTypeMapping TypeName="intModel.T_Bank">
+        <MappingFragment StoreEntitySet="T_Bank">
+          <ScalarProperty Name="BIK" ColumnName="BIK" />
+          <ScalarProperty Name="Correspondent_Account" ColumnName="Correspondent_Account" />
+          <ScalarProperty Name="Bank_Name" ColumnName="Bank_Name" />
+          <ScalarProperty Name="Name_For_Print" ColumnName="Name_For_Print" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="T_Categories">
+      <EntityTypeMapping TypeName="intModel.T_Categories">
+        <MappingFragment StoreEntitySet="T_Categories">
+          <ScalarProperty Name="Category_ID" ColumnName="Category_ID" />
+          <ScalarProperty Name="Category_Name" ColumnName="Category_Name" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="T_Consumption_Products">
+      <EntityTypeMapping TypeName="intModel.T_Consumption_Products">
+        <MappingFragment StoreEntitySet="T_Consumption_Products">
+          <ScalarProperty Name="PK_Record_ID" ColumnName="PK_Record_ID" />
+          <ScalarProperty Name="FK_Product_ID" ColumnName="FK_Product_ID" />
+          <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+          <ScalarProperty Name="FK_Consumption_ID" ColumnName="FK_Consumption_ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="T_Customer_Order_Products">
+      <EntityTypeMapping TypeName="intModel.T_Customer_Order_Products">
+        <MappingFragment StoreEntitySet="T_Customer_Order_Products">
+          <ScalarProperty Name="Entry_Number" ColumnName="Entry_Number" />
+          <ScalarProperty Name="FK_Product" ColumnName="FK_Product" />
+          <ScalarProperty Name="FK_Customer_Order" ColumnName="FK_Customer_Order" />
+          <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="T_Customer_Orders">
+      <EntityTypeMapping TypeName="intModel.T_Customer_Orders">
+        <MappingFragment StoreEntitySet="T_Customer_Orders">
+          <ScalarProperty Name="PK_Order_ID" ColumnName="PK_Order_ID" />
+          <ScalarProperty Name="FK_Customer" ColumnName="FK_Customer" />
+          <ScalarProperty Name="Date" ColumnName="Date" />
+          <ScalarProperty Name="Price" ColumnName="Price" />
+          <ScalarProperty Name="Comment" ColumnName="Comment" />
+          <ScalarProperty Name="FK_Manager" ColumnName="FK_Manager" />
+          <ScalarProperty Name="Document_Number" ColumnName="Document_Number" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="T_Customers">
+      <EntityTypeMapping TypeName="intModel.T_Customers">
+        <MappingFragment StoreEntitySet="T_Customers">
+          <ScalarProperty Name="PK_Customer_ID" ColumnName="PK_Customer_ID" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Name_For_Print" ColumnName="Name_For_Print" />
+          <ScalarProperty Name="Organization" ColumnName="Organization" />
+          <ScalarProperty Name="INN" ColumnName="INN" />
+          <ScalarProperty Name="KPP" ColumnName="KPP" />
+          <ScalarProperty Name="Аddress" ColumnName="Аddress" />
+          <ScalarProperty Name="Phone_Number" ColumnName="Phone_Number" />
+          <ScalarProperty Name="Mail_Addres" ColumnName="Mail_Addres" />
+          <ScalarProperty Name="Fax_Number" ColumnName="Fax_Number" />
+          <ScalarProperty Name="Payment_Account" ColumnName="Payment_Account" />
+          <ScalarProperty Name="FK_BIK" ColumnName="FK_BIK" />
+          <ScalarProperty Name="OGRN" ColumnName="OGRN" />
+          <ScalarProperty Name="OKPO" ColumnName="OKPO" />
+          <ScalarProperty Name="OKVED" ColumnName="OKVED" />
+          <ScalarProperty Name="EMAIL" ColumnName="EMAIL" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="T_Internal_Сonsumption">
+      <EntityTypeMapping TypeName="intModel.T_Internal_Сonsumption">
+        <MappingFragment StoreEntitySet="T_Internal_Сonsumption">
+          <ScalarProperty Name="PK_Consumption_ID" ColumnName="PK_Consumption_ID" />
+          <ScalarProperty Name="Date" ColumnName="Date" />
+          <ScalarProperty Name="Reason" ColumnName="Reason" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="T_LoginData">
+      <EntityTypeMapping TypeName="intModel.T_LoginData">
+        <MappingFragment StoreEntitySet="T_LoginData">
+          <ScalarProperty Name="PK_Account_ID" ColumnName="PK_Account_ID" />
+          <ScalarProperty Name="Login" ColumnName="Login" />
+          <ScalarProperty Name="Pass_Hash" ColumnName="Pass_Hash" />
+          <ScalarProperty Name="Pass_Salt" ColumnName="Pass_Salt" />
+          <ScalarProperty Name="FK_Access_Rights" ColumnName="FK_Access_Rights" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="T_Order_Products">
+      <EntityTypeMapping TypeName="intModel.T_Order_Products">
+        <MappingFragment StoreEntitySet="T_Order_Products">
+          <ScalarProperty Name="PK_Entry_Number" ColumnName="PK_Entry_Number" />
+          <ScalarProperty Name="FK_Product_ID" ColumnName="FK_Product_ID" />
+          <ScalarProperty Name="Price_With_NDS" ColumnName="Price_With_NDS" />
+          <ScalarProperty Name="NDS_Percentage" ColumnName="NDS_Percentage" />
+          <ScalarProperty Name="NDS" ColumnName="NDS" />
+          <ScalarProperty Name="Price_Without_NDS" ColumnName="Price_Without_NDS" />
+          <ScalarProperty Name="FK_Order_ID" ColumnName="FK_Order_ID" />
+          <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="T_Orders_To_Suppliers">
+      <EntityTypeMapping TypeName="intModel.T_Orders_To_Suppliers">
+        <MappingFragment StoreEntitySet="T_Orders_To_Suppliers">
+          <ScalarProperty Name="PK_Order_ID" ColumnName="PK_Order_ID" />
+          <ScalarProperty Name="Order_Date" ColumnName="Order_Date" />
+          <ScalarProperty Name="Order_Price" ColumnName="Order_Price" />
+          <ScalarProperty Name="FK_Supplier" ColumnName="FK_Supplier" />
+          <ScalarProperty Name="Comment" ColumnName="Comment" />
+          <ScalarProperty Name="FK_Manager" ColumnName="FK_Manager" />
+          <ScalarProperty Name="Document_Number" ColumnName="Document_Number" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="T_Payment_Invoices">
+      <EntityTypeMapping TypeName="intModel.T_Payment_Invoices">
+        <MappingFragment StoreEntitySet="T_Payment_Invoices">
+          <ScalarProperty Name="PK_Invoice_ID" ColumnName="PK_Invoice_ID" />
+          <ScalarProperty Name="FK_Customer" ColumnName="FK_Customer" />
+          <ScalarProperty Name="FK_Status" ColumnName="FK_Status" />
+          <ScalarProperty Name="FK_T_Sale_Of_Goods_And_Services" ColumnName="FK_T_Sale_Of_Goods_And_Services" />
+          <ScalarProperty Name="Amount_To_Be_Paid" ColumnName="Amount_To_Be_Paid" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="T_Product_Serial_Numbers">
+      <EntityTypeMapping TypeName="intModel.T_Product_Serial_Numbers">
+        <MappingFragment StoreEntitySet="T_Product_Serial_Numbers">
+          <ScalarProperty Name="PK_Record_ID" ColumnName="PK_Record_ID" />
+          <ScalarProperty Name="FK_SN" ColumnName="FK_SN" />
+          <ScalarProperty Name="FK_Product" ColumnName="FK_Product" />
+          <ScalarProperty Name="FK_SN_Status" ColumnName="FK_SN_Status" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="T_ProductList">
+      <EntityTypeMapping TypeName="intModel.T_ProductList">
+        <MappingFragment StoreEntitySet="T_ProductList">
+          <ScalarProperty Name="PK_Product_ID" ColumnName="PK_Product_ID" />
+          <ScalarProperty Name="Product_Name" ColumnName="Product_Name" />
+          <ScalarProperty Name="Price" ColumnName="Price" />
+          <ScalarProperty Name="Quantity_In_Stock" ColumnName="Quantity_In_Stock" />
+          <ScalarProperty Name="Warranty_Period" ColumnName="Warranty_Period" />
+          <ScalarProperty Name="For_Repairs" ColumnName="For_Repairs" />
+          <ScalarProperty Name="Name_For_Print" ColumnName="Name_For_Print" />
+          <ScalarProperty Name="FK_Category" ColumnName="FK_Category" />
+          <ScalarProperty Name="Barcode" ColumnName="Barcode" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="T_Purche_Products">
+      <EntityTypeMapping TypeName="intModel.T_Purche_Products">
+        <MappingFragment StoreEntitySet="T_Purche_Products">
+          <ScalarProperty Name="PK_Record_ID" ColumnName="PK_Record_ID" />
+          <ScalarProperty Name="FK_Purche_Product" ColumnName="FK_Purche_Product" />
+          <ScalarProperty Name="FK_Purche" ColumnName="FK_Purche" />
+          <ScalarProperty Name="FK_SN" ColumnName="FK_SN" />
+          <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="T_PurcheStatus">
+      <EntityTypeMapping TypeName="intModel.T_PurcheStatus">
+        <MappingFragment StoreEntitySet="T_PurcheStatus">
+          <ScalarProperty Name="PK_Status_ID" ColumnName="PK_Status_ID" />
+          <ScalarProperty Name="Status_Name" ColumnName="Status_Name" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="T_Receipt_Products">
+      <EntityTypeMapping TypeName="intModel.T_Receipt_Products">
+        <MappingFragment StoreEntitySet="T_Receipt_Products">
+          <ScalarProperty Name="PK_Entry_Number" ColumnName="PK_Entry_Number" />
+          <ScalarProperty Name="FK_Product_ID" ColumnName="FK_Product_ID" />
+          <ScalarProperty Name="Price_With_NDS" ColumnName="Price_With_NDS" />
+          <ScalarProperty Name="Country_Of_Origin" ColumnName="Country_Of_Origin" />
+          <ScalarProperty Name="GTD" ColumnName="GTD" />
+          <ScalarProperty Name="NDS_Percentage" ColumnName="NDS_Percentage" />
+          <ScalarProperty Name="NDS" ColumnName="NDS" />
+          <ScalarProperty Name="Price_Without_NDS" ColumnName="Price_Without_NDS" />
+          <ScalarProperty Name="FK_Receipt_ID" ColumnName="FK_Receipt_ID" />
+          <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="T_Receipts_Of_Goods_And_Services">
+      <EntityTypeMapping TypeName="intModel.T_Receipts_Of_Goods_And_Services">
+        <MappingFragment StoreEntitySet="T_Receipts_Of_Goods_And_Services">
+          <ScalarProperty Name="PK_Receipt_ID" ColumnName="PK_Receipt_ID" />
+          <ScalarProperty Name="Receipt_Date" ColumnName="Receipt_Date" />
+          <ScalarProperty Name="Receipt_Price" ColumnName="Receipt_Price" />
+          <ScalarProperty Name="FK_Supplier" ColumnName="FK_Supplier" />
+          <ScalarProperty Name="Comment" ColumnName="Comment" />
+          <ScalarProperty Name="FK_Order_ID" ColumnName="FK_Order_ID" />
+          <ScalarProperty Name="FK_Manager" ColumnName="FK_Manager" />
+          <ScalarProperty Name="Document_Number" ColumnName="Document_Number" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="T_RepairProducts">
+      <EntityTypeMapping TypeName="intModel.T_RepairProducts">
+        <MappingFragment StoreEntitySet="T_RepairProducts">
+          <ScalarProperty Name="PK_Record_ID" ColumnName="PK_Record_ID" />
+          <ScalarProperty Name="FK_Repair_ID" ColumnName="FK_Repair_ID" />
+          <ScalarProperty Name="FK_Product_ID" ColumnName="FK_Product_ID" />
+          <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+          <ScalarProperty Name="FK_SN" ColumnName="FK_SN" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="T_Repairs">
+      <EntityTypeMapping TypeName="intModel.T_Repairs">
+        <MappingFragment StoreEntitySet="T_Repairs">
+          <ScalarProperty Name="PK_Request_Number" ColumnName="PK_Request_Number" />
+          <ScalarProperty Name="FK_Customer" ColumnName="FK_Customer" />
+          <ScalarProperty Name="FK_Responsible_Staff" ColumnName="FK_Responsible_Staff" />
+          <ScalarProperty Name="FK_Request_Product" ColumnName="FK_Request_Product" />
+          <ScalarProperty Name="Request_Reason" ColumnName="Request_Reason" />
+          <ScalarProperty Name="FK_Manager" ColumnName="FK_Manager" />
+          <ScalarProperty Name="FK_Status" ColumnName="FK_Status" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="T_RepairStatus">
+      <EntityTypeMapping TypeName="intModel.T_RepairStatus">
+        <MappingFragment StoreEntitySet="T_RepairStatus">
+          <ScalarProperty Name="PK_Status_ID" ColumnName="PK_Status_ID" />
+          <ScalarProperty Name="Status_Name" ColumnName="Status_Name" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="T_Sale_Of_Goods_And_Services">
+      <EntityTypeMapping TypeName="intModel.T_Sale_Of_Goods_And_Services">
+        <MappingFragment StoreEntitySet="T_Sale_Of_Goods_And_Services">
+          <ScalarProperty Name="PK_Sale_ID" ColumnName="PK_Sale_ID" />
+          <ScalarProperty Name="FK_Customer" ColumnName="FK_Customer" />
+          <ScalarProperty Name="Date" ColumnName="Date" />
+          <ScalarProperty Name="Price" ColumnName="Price" />
+          <ScalarProperty Name="Comment" ColumnName="Comment" />
+          <ScalarProperty Name="FK_Manager" ColumnName="FK_Manager" />
+          <ScalarProperty Name="Document_Number" ColumnName="Document_Number" />
+          <ScalarProperty Name="FK_Customer_Order" ColumnName="FK_Customer_Order" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="T_Sale_Of_Goods_And_Services_Products">
+      <EntityTypeMapping TypeName="intModel.T_Sale_Of_Goods_And_Services_Products">
+        <MappingFragment StoreEntitySet="T_Sale_Of_Goods_And_Services_Products">
+          <ScalarProperty Name="Entry_Number" ColumnName="Entry_Number" />
+          <ScalarProperty Name="FK_Product" ColumnName="FK_Product" />
+          <ScalarProperty Name="FK_T_Sale_Of_Goods_And_Services" ColumnName="FK_T_Sale_Of_Goods_And_Services" />
+          <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="T_Serial_Numbers">
+      <EntityTypeMapping TypeName="intModel.T_Serial_Numbers">
+        <MappingFragment StoreEntitySet="T_Serial_Numbers">
+          <ScalarProperty Name="PK_SN_ID" ColumnName="PK_SN_ID" />
+          <ScalarProperty Name="Serial_Numner" ColumnName="Serial_Numner" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="T_Sessions">
+      <EntityTypeMapping TypeName="intModel.T_Sessions">
+        <MappingFragment StoreEntitySet="T_Sessions">
+          <ScalarProperty Name="PK_Session_ID" ColumnName="PK_Session_ID" />
+          <ScalarProperty Name="FK_Account" ColumnName="FK_Account" />
+          <ScalarProperty Name="FK_Status" ColumnName="FK_Status" />
+          <ScalarProperty Name="Date" ColumnName="Date" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="T_SessionStatus">
+      <EntityTypeMapping TypeName="intModel.T_SessionStatus">
+        <MappingFragment StoreEntitySet="T_SessionStatus">
+          <ScalarProperty Name="PK_Status_ID" ColumnName="PK_Status_ID" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="T_SN_Status">
+      <EntityTypeMapping TypeName="intModel.T_SN_Status">
+        <MappingFragment StoreEntitySet="T_SN_Status">
+          <ScalarProperty Name="PK_Status_ID" ColumnName="PK_Status_ID" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="T_StaffList">
+      <EntityTypeMapping TypeName="intModel.T_StaffList">
+        <MappingFragment StoreEntitySet="T_StaffList">
+          <ScalarProperty Name="PK_Staff_ID" ColumnName="PK_Staff_ID" />
+          <ScalarProperty Name="Staff_Name" ColumnName="Staff_Name" />
+          <ScalarProperty Name="FK_Staff_Position" ColumnName="FK_Staff_Position" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="T_StaffPosition">
+      <EntityTypeMapping TypeName="intModel.T_StaffPosition">
+        <MappingFragment StoreEntitySet="T_StaffPosition">
+          <ScalarProperty Name="PK_Position_ID" ColumnName="PK_Position_ID" />
+          <ScalarProperty Name="Position_Name" ColumnName="Position_Name" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="T_Suppliers">
+      <EntityTypeMapping TypeName="intModel.T_Suppliers">
+        <MappingFragment StoreEntitySet="T_Suppliers">
+          <ScalarProperty Name="PK_Supplifer_ID" ColumnName="PK_Supplifer_ID" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Name_For_Print" ColumnName="Name_For_Print" />
+          <ScalarProperty Name="INN" ColumnName="INN" />
+          <ScalarProperty Name="KPP" ColumnName="KPP" />
+          <ScalarProperty Name="Payment_Account" ColumnName="Payment_Account" />
+          <ScalarProperty Name="FK_BIK" ColumnName="FK_BIK" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="T_СompletedPurchasesList">
+      <EntityTypeMapping TypeName="intModel.T_СompletedPurchasesList">
+        <MappingFragment StoreEntitySet="T_СompletedPurchasesList">
+          <ScalarProperty Name="PK_Purchase_ID" ColumnName="PK_Purchase_ID" />
+          <ScalarProperty Name="Extended_Warranty" ColumnName="Extended_Warranty" />
+          <ScalarProperty Name="Date_Of_Purchase" ColumnName="Date_Of_Purchase" />
+          <ScalarProperty Name="FK_Rurche_Status" ColumnName="FK_Rurche_Status" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <FunctionImportMapping FunctionImportName="AddOrderWithProducts" FunctionName="Хранилище intModel.AddOrderWithProducts" />
+    <FunctionImportMapping FunctionImportName="proc_create_purchase_with_products" FunctionName="Хранилище intModel.proc_create_purchase_with_products" />
+    <FunctionImportMapping FunctionImportName="sp_alterdiagram" FunctionName="Хранилище intModel.sp_alterdiagram" />
+    <FunctionImportMapping FunctionImportName="sp_creatediagram" FunctionName="Хранилище intModel.sp_creatediagram" />
+    <FunctionImportMapping FunctionImportName="sp_dropdiagram" FunctionName="Хранилище intModel.sp_dropdiagram" />
+    <FunctionImportMapping FunctionImportName="sp_helpdiagramdefinition" FunctionName="Хранилище intModel.sp_helpdiagramdefinition">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="intModel.sp_helpdiagramdefinition_Result">
+          <ScalarProperty Name="version" ColumnName="version" />
+          <ScalarProperty Name="definition" ColumnName="definition" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="sp_helpdiagrams" FunctionName="Хранилище intModel.sp_helpdiagrams">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="intModel.sp_helpdiagrams_Result">
+          <ScalarProperty Name="Database" ColumnName="Database" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="Owner" ColumnName="Owner" />
+          <ScalarProperty Name="OwnerID" ColumnName="OwnerID" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="sp_renamediagram" FunctionName="Хранилище intModel.sp_renamediagram" />
+    <FunctionImportMapping FunctionImportName="sp_upgraddiagrams" FunctionName="Хранилище intModel.sp_upgraddiagrams" />
+  </EntityContainerMapping>
+</Mapping>
