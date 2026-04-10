@@ -1,4 +1,3 @@
-D:\БПТ\Диплом\Модуль\intfc\obj\Debug\intfc.csprojAssemblyReference.cache
 D:\БПТ\Диплом\Модуль\intfc\obj\Debug\MainWindow.g.cs
 D:\БПТ\Диплом\Модуль\intfc\obj\Debug\Pages\Accounts\PageLogin.g.cs
 D:\БПТ\Диплом\Модуль\intfc\obj\Debug\App.g.cs
@@ -51,6 +50,15 @@ F:\БПТ\Диплом\Модуль\intfc\obj\Debug\intfc.g.resources
 F:\БПТ\Диплом\Модуль\intfc\obj\Debug\intfc.Properties.Resources.resources
 F:\БПТ\Диплом\Модуль\intfc\obj\Debug\intfc.csproj.GenerateResource.cache
 F:\БПТ\Диплом\Модуль\intfc\obj\Debug\intfc.csproj.CoreCompileInputs.cache
-F:\БПТ\Диплом\Модуль\intfc\obj\Debug\intfc.csproj.Up2Date
 F:\БПТ\Диплом\Модуль\intfc\obj\Debug\intfc.exe
 F:\БПТ\Диплом\Модуль\intfc\obj\Debug\intfc.pdb
+D:\БПТ\Диплом\Модуль\intfc\obj\Debug\intfc.csproj.AssemblyReference.cache
+D:\БПТ\Диплом\Модуль\intfc\obj\Debug\Pages\Menu\PageAdminMenu.g.cs
+D:\БПТ\Диплом\Модуль\intfc\obj\Debug\Pages\Menu\PageManagerMenu.g.cs
+D:\БПТ\Диплом\Модуль\intfc\obj\Debug\Pages\Sales\PageSales.g.cs
+D:\БПТ\Диплом\Модуль\intfc\obj\Debug\Pages\Sales\PageSalesList.g.cs
+D:\БПТ\Диплом\Модуль\intfc\obj\Debug\Pages\Menu\PageAdminMenu.baml
+D:\БПТ\Диплом\Модуль\intfc\obj\Debug\Pages\Menu\PageManagerMenu.baml
+D:\БПТ\Диплом\Модуль\intfc\obj\Debug\Pages\Sales\PageSales.baml
+D:\БПТ\Диплом\Модуль\intfc\obj\Debug\Pages\Sales\PageSalesList.baml
+F:\БПТ\Диплом\Модуль\intfc\obj\Debug\intfc.csproj.CopyComplete
